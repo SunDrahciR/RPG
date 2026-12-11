@@ -54,12 +54,185 @@ HAKI_CATALOGO = {
 "Cativante": {"armamento": ["Ao usar Haki do Armamento em crítico, dê Confusão por 2 turnos.", "Seu grau de Haki do Armamento no começo da batalha é dado como quantidade de turnos que seu inimigo fica com Fraqueza.", "Some seu grau de Haki do Armamento +5 no valor das Motivações.", "Uma vez a cada 5 turnos, dê a quantidade de acúmulos x5 no atributo mais alto do aliado.", "O valor das Motivações é dobrado."], "visao": ["Se inimigo estiver com Confusão, teste Haki da Visão (DT grau x50); se passar, a Confusão rola 2 dados a mais e escolha o efeito.", "Toda Fraqueza causada pode durar 1 turno para cada 2 graus de Haki da Visão, em vez do original.", "Condições de Fraqueza ou Confusão causadas por você serão um grau maior se tiver mais Haki da Visão que o oponente.", "Sempre que esquivar, conceda 2 níveis de Motivação a aliados.", "Se seu Haki da Visão for um grau maior que o oponente, ele rola com desvantagem."], "rei": ["Ao usar Haki do Rei, conceda 3 níveis de Motivação para aliados.", "Se tirar sucesso no uso de Haki do Rei, o valor das Motivações aumenta em 5.", "Usos do Haki do Rei rolam com 2 dados a mais.", "Falhar em rolagens com Haki do Rei concede 3 níveis de Motivação.", "Se aliados tiverem pelo menos 15 níveis de Motivação ao usar Haki do Rei, também ganham seu bônus na próxima ação; zere os níveis de Motivação."]}
 }
 
+# Catálogo de habilidades próprias das Virtudes (sem Faixas e sem Haki).
+# Nomes, efeitos e referências de arco foram transcritos do Livro de Regras 1.4.0.
+# Cada opção é selecionada pelo jogador e salva pelo identificador do catálogo.
+VIRTUDE_HABILIDADES_CATALOGO = {
+    "Ardiloso": [
+        ("Golpe Oportuno", "Caso o oponente tire 5 ou menos no dado, poderá rolar 1d20; se tirar 15+, pode fazer um ataque de oportunidade. (Arco Curto)"),
+        ("Golpe Secreto", "Ao realizar um ataque furtivo, causará Sangramento. Caso o golpe já causasse Sangramento, aumenta o Grau causado em +1. (Arco Curto)"),
+        ("Golpe Malandro", "Para cada Grau da Arma do oponente, ganha +25 de Dano. (Arco Curto)"),
+        ("Saquear", "Role um Teste de Velocidade contra o Teste de Força ou M.A. do oponente. Caso passe, roube um Arsenal dele. (Arco Curto)"),
+        ("Movimentação Secreta", "Pode fazer um Teste de Velocidade (DT definida pelo mestre). Se passar, seus golpes serão furtivos durante os próximos 2 turnos. (Arco Grande)"),
+        ("Golpe Obscuro", "Caso o alvo esteja sangrando, dobra o dano do Sangramento. (Arco Grande)"),
+        ("Tocar na Ferida", "Caso o alvo esteja sangrando, o Crítico é 2,5x maior. (Arco Grande)"),
+        ("Mestre Furtivo", "Seus inimigos precisam rolar um Teste de Haki da Observação + Intelecto (DT = seu Haki da Observação + Intelecto e Velocidade). Caso falhem, todos os seus golpes são furtivos, ignorando Previsão, até o próximo turno. (Arco de Incidente)"),
+        ("Leitura de Campo", "Durante esses dois turnos, o crítico é 1 menor e o dano do crítico é 2,5x. (Arco de Desastre)"),
+        ("Perversidade Final", "No terceiro crítico seguido, dá 3x de Dano e arranca olho garantidamente. (Arco de Desastre)"),
+        ("Destreza Cabal", "Caso tenha acertado um Ataque Furtivo ou crítico, não terá nenhum Debuff no próximo ataque. (Arco de Desastre)"),
+    ],
+    "Protetor": [
+        ("Abalo Compensado", "Em rolagens de 15 a 19 para bloqueios, considere 1,7x ao invés de 1,5x. (Arco Curto)"),
+        ("Golpe Secreto", "Role um teste de Intelecto. Caso passe, o próximo golpe do oponente rolará 2d4. Caso tire 2 em um deles, o ataque virá para você. (Arco Curto)"),
+        ("Defesa Imunológica", "Ao estar afligido por alguma condição de status, uma vez por turno, poderá rolar 2d6. Caso tire 6 em um deles, diminua em um grau a condição de status. (Arco Curto)"),
+        ("Assumir Danos", "4 e 5 em testes de bloqueio são neutros; 14 e 13 dão +2 em Resistência para cada nível. (Arco Curto)"),
+        ("Corpo Blindado", "Role +2d20 em testes de Resistência. (Arco Grande)"),
+        ("Homem de Aço", "Gaste a Ação Padrão e adquira Resistência de Aço por 3 turnos. (Arco Grande)"),
+        ("Resiliência Total", "Diferente do efeito original, caso esteja na margem de Estado de Lesão, transforme a Penalidade em bônus para ações defensivas. (Arco de Incidente)"),
+        ("Redirecionamento Elemental", "Diferente do efeito original, ao invés de somente ignorar os 40%, recupere a quantia ao escudo natural da sua Virtude. (Arco de Incidente)"),
+        ("Prensa Corporal", "Role golpes não nomeados considerando Resistência para dar dano. (Arco de Incidente)"),
+        ("Escudo Sangue-Suga", "Ao ser acertado por um golpe e escolhendo bloqueio como reação, role 2d8. Caso tire 1 ou 8 em um deles, recupere 40% do dano de Vida (não considerando diminuições). (Arco de Incidente)"),
+        ("Defesa Mestre", "Ao usar sacrifício, poderá rolar um bloqueio (2 vezes por rodada). (Arco de Desastre)"),
+        ("Protetor Absoluto", "Anule 1 ataque por completo. (Intervalo de 5 turnos). (Arco de Desastre)"),
+    ],
+    "Brutal": [
+        ("Ataque Sanguinário", "Seus golpes dão Sangramento grau 1; o dano de seu Sangramento leva em conta mais um dado. (Arco Curto)"),
+        ("Berserk", "Ao estar com Sangramento infligido pelo inimigo, recebe este dano como bônus em seus próprios danos. (Arco Curto)"),
+        ("Emoção no Combate", "Ao tirar 17+ em um golpe, o alvo fica 1 turno com Fraqueza grau 1 e você ganha +10 de Dano a cada 5 níveis. (Arco Grande)"),
+        ("Fúria de Batalha", "Para cada grau de Sangramento inimigo em campo, dê +15 de Dano. (Arco Grande)"),
+        ("Ataques de Ira", "Para cada golpe dado em Multi-Hit, dê +5 de Dano e Acerto. (Arco Grande)"),
+        ("Prazer no Sangue", "Pegue o maior dano de Sangramento infligido a um inimigo e converta-o em dano para seus golpes. (Arco de Incidente)"),
+        ("Combo de Morte", "Para cada hit em golpes Multi-Hit acertado, aumente em +5 os danos de Sangramento em seu alvo. (Arco de Incidente)"),
+        ("Dá que eu te dou outra", "Ao ser alvo de um ataque, role 1d2. Caso tire 2, ganha +25 de Acerto e Dano em um contra-ataque para cada 10 níveis. (Arco de Desastre)"),
+        ("Presa Abatida", "Escolha um oponente em campo; para cada Grau de Sangramento que este oponente estiver, ganha +50 de Dano. (Arco de Desastre)"),
+    ],
+    "Sagacidade": [
+        ("Mente Afiada", "Faça um teste de Intelecto (DT seu nível x25); ganha +20 a cada 10 níveis de Velocidade durante 2 turnos. (Arco Curto)"),
+        ("Plano Tático", "Gaste a Ação Padrão deste turno e, no próximo, todos os aliados ganham mais 1/4 do seu Intelecto de Acerto e, em ações em conjunto, ganham metade do Intelecto. (Arco Curto)"),
+        ("Ataque Rápido", "Caso faça uma esquiva cuja Velocidade seja 50 pontos maior que o Acerto inimigo, ganhe 25 de Velocidade nos próximos dois turnos (uma vez por batalha ou ao acertar um crítico). (Arco Curto)"),
+        ("Mach 3", "Ao acertar três golpes seguidos, ganhe +25 de Velocidade por 3 turnos (a cada 5 níveis, este bônus aumenta em 15). (Arco Curto)"),
+        ("Movimentação Relâmpago", "Ao se mover para trás do alvo, ganhe +10 em Intelecto a cada 5 níveis no próximo golpe. (Arco Grande)"),
+        ("Mente Técnica", "Role 1 dado por quantidade de pessoas. Para cada 1 no dado, ganhe +20 de Intelecto. (Arco Grande)"),
+        ("Estudo de Cenário", "Role 2 dados por quantidade de turnos. Ganhe 8 de Velocidade para cada número tirado. (Arco de Incidente)"),
+        ("Acrobático", "Role um teste de Velocidade; ele será somado no seu Intelecto do próximo golpe. (Arco de Incidente)"),
+        ("Estrategista Nato", "Para cada aliado em campo, ganhe +20 de Intelecto. Em ações em conjunto, ganhe +25 em Acerto e Dano para cada 10 níveis, somando os níveis dos envolvidos. (Arco de Desastre)"),
+        ("Esquiva em Sombra", "A cada 5 turnos, ganhe 1 esquiva garantida. (Arco de Desastre)"),
+    ],
+    "Honrado": [
+        ("Batalha Moral", "3 vezes por batalha, pode fazer um Teste de Vontade contra o oponente. Caso ganhe, recebe +20 de Vontade. Caso perca, recebe -20 de Dano (a cada 10 níveis, os valores dobram). (Arco Curto)"),
+        ("Sacrifício", "Caso entre na frente de um golpe, ganhe +10 de Vontade para cada 30 de dano recebido. (Arco Curto)"),
+        ("Código de Honra", "Caso faça algo honroso aos olhos do mestre, ganha +20 de Vontade durante a batalha. (Arco Curto)"),
+        ("Batalha Limpa", "Pode escolher igualar seus pontos de Vida a um oponente com menos Vida que você. Caso faça isso, ganha +5 de Vontade para cada 20 de Vida perdida. (Arco Curto)"),
+        ("Heroísmo", "Ao entrar na frente de um golpe direcionado a um aliado ou civil, ganhe um contra-ataque não nomeado uma vez a cada 2 rodadas. (Arco Grande)"),
+        ("Compaixão", "Para cada condição de status que seu oponente tiver, ganhe +15 de Vontade. (Arco Grande)"),
+        ("Vontade Imposta", "Ao fazer um teste de Haki do Rei contra o oponente, caso ele perca, ficará com Fraqueza 1 grau maior por 3 rodadas e você ganha a diferença dos Hakis em Vontade (duração da batalha). (Arco de Incidente)"),
+        ("O Último de Pé", "Seus aliados estiverem com menos da metade da Vida, dobre sua Vontade. (Arco de Incidente)"),
+        ("Símbolo da Honra", "Seus aliados ganham sua Vontade natural como bônus de Dano e Resistência em suas ações. (Arco de Desastre)"),
+        ("Moral Indomável", "Seus aumentos de Vontade são dobrados. (Arco de Desastre)"),
+    ],
+    "Duelista": [
+        ("Golpe de Respeito", "Ao iniciar um duelo contra um alvo, seu dano aumenta em 15 a cada 5 acertos. (Arco Curto)"),
+        ("Foco no Oponente", "Após realizar 2 ataques consecutivos no mesmo alvo, entra em estado de foco: recebe +5 de Acerto e Esquiva (acumulativo). (Arco Curto)"),
+        ("Leitura de Ritmo", "Após o oponente errar um ataque contra você, ganhe +15 de Resistência para cada 5 níveis. (Arco Curto)"),
+        ("Pressão de Duelo", "Após 2 turnos de duelo sem interferência, faça um Teste de Vontade contra o alvo. Ele rola reações com desvantagem se perder. (Arco Curto)"),
+        ("Não Entrosa Não", "Caso um terceiro interfira em seu duelo, você tem direito a um golpe não nomeado contra ele. (Arco Grande)"),
+        ("Sorte Vingança", "Ao tirar 15+ em um duelo, role 1d8. Caso tire 1 ou 8, ganhe +0,5x em dano. (Arco Grande)"),
+        ("Pressão Crescente", "Para cada turno em sequência lutando contra o mesmo alvo em duelo, ganhe +5 em Dano e Acerto. (Arco de Incidente)"),
+        ("Golpe Inegável", "Após permanecer 3 turnos em duelo sem interferência, pode declarar este golpe. No próximo ataque, ganhe +25 em Acerto para cada 10 níveis. (Arco de Incidente)"),
+        ("Duelo Irrefutável", "Impõe um duelo absoluto por 2 turnos ao alvo. Nestes 2 turnos, seu crítico diminui em 2, e qualquer interferência no duelo perde metade do Acerto e Dano. (Arco de Desastre)"),
+        ("Espelho de Combate", "Após ver um golpe do oponente e quando ele repetir esse golpe em outra ação, você recebe +1 dado em Esquiva e pode realizar um contra-ataque não nomeado com crítico diminuído em 2. (1 vez a cada 2 turnos). (Arco de Desastre)"),
+    ],
+    "Determinação": [
+        ("Não Acabou", "A primeira vez que sua Vida chegaria a 1/4 ou menos, permanece exatamente em 1/4 da Vida. (Arco Curto)"),
+        ("Persistir", "Quando falhar em um teste, pode realizar imediatamente uma nova tentativa com vantagem. Porém, nessa nova rolagem, resultados 16, 17 e 18 são considerados dados neutros (intervalo de 2 turnos). (Arco Curto)"),
+        ("Eu Ainda Estou Aqui", "Ao chegar a 10% ou menos de Vida, não fica inconsciente por +1 turno e recebe +15 de Vontade por 25 de Vida perdida enquanto permanecer nessa condição (1 vez por batalha). (Arco Curto)"),
+        ("Último Fôlego", "A primeira vez que entrar em estado de morrendo, pode se levantar com 1 de Vida, recebendo 1,5x em Dano, Intelecto e Resistência. (Arco Curto)"),
+        ("Virada Determinante", "Ao ficar com menos de 1/4 de Vida, pode gastar uma Ação Tática; durante 3 turnos, suas rolagens têm vantagem e +50 por 10 níveis em Resistência. Não pode receber Fatigado. Uma vez por batalha. (Arco Grande)"),
+        ("Recusa", "Ao estar com alguma condição de status, pode realizar um Teste de Vontade + Resistência contra a DT do efeito; se passar, negue-a. Intervalo de 2 turnos. (Arco Grande)"),
+        ("Eu Não Caio", "As duas primeiras vezes que sua Vida chegar a 0, fique com 1 de Vida e receba +50 por 7 níveis em Dano, Velocidade e Resistência. (Arco de Desastre)"),
+        ("Inquebrável", "Quando receber uma Condição Negativa, pode realizar um Teste de Vontade + Resistência contra DT grau da condição x50. Sucesso: reduz o Grau da condição em 2. (Arco de Desastre)"),
+    ],
+    "Egocêntrico": [
+        ("Somente Isso?", "O primeiro dano que te abaixaria para menos de metade da Vida te deixa exatamente na metade de sua Vida. (Arco Curto)"),
+        ("Ascensão do Todo Poderoso", "Para cada 150 pontos de atributo na ficha, ganhe 1 dado a mais. (Arco Curto)"),
+        ("Minha Glória", "Caso o oponente fique com menos da metade da Vida em batalhas em grupo, ganhe +20 pontos para distribuir (duração da batalha). (Arco Curto)"),
+        ("Nada me Abala", "Não consegue ter mais de três condições negativas, a menos que sejam de grau 2. (Arco Curto)"),
+        ("Me Entretenha", "Ao deixar ser acertado por um golpe, no próximo ataque ganha +1 dado e +25 pontos para distribuir (duração da batalha). (Arco Grande)"),
+        ("Sua Batalha é Comigo", "Caso o oponente tente atacar outro, ganhe um ataque de oportunidade sem reação. (Arco de Incidente)"),
+        ("Superioridade Inata", "Ao enfrentar um inimigo com mais atributos, ganhe +50 pontos para distribuir e, para cada atributo maior que o seu atual, adicione +20 pontos no atributo relacionado. (Arco de Incidente)"),
+        ("A Arma mais Forte", "Contra oponentes armados, ganhe +2 dados. Caso seu maior atributo entre Força, M.A. e Vontade seja menor que o M.A. inimigo, ganhe um bônus de 75 neste atributo. (Arco de Desastre)"),
+        ("O Melhor", "Considere ganhos de atributo da Virtude como naturais. (Arco de Desastre)"),
+    ],
+    "Pacifista": [
+        ("Desarme", "Faça um teste de Velocidade com vantagem contra o M.A. do oponente. Caso passe, jogue a arma longe. (Arco Curto)"),
+        ("Golpe Leve", "Em caso de 18+, o alvo fica Fatigado por 2 turnos ao ser acertado. (Arco Curto)"),
+        ("Bloqueio de Chi", "Em caso de 19+ no dado, escolha uma parte do corpo; o alvo ficará como se a tivesse perdido por 3 turnos. (Arco Curto)"),
+        ("Fora dos Olhos", "Role um teste de Velocidade contra uma DT igual à Inteligência inimiga. Ao passar, fica furtivo até o oponente fazer um teste para te achar contra uma DT igual à sua Velocidade. (Arco Curto)"),
+        ("Movimento Harmônico", "Ganhe 1/4 do Acerto do oponente em Esquiva. (Arco Grande)"),
+        ("Mente Sã", "Role 1d4. Em sua próxima ação, você soma o resultado ao seu dado. Intervalo de 3 turnos. (Arco Grande)"),
+        ("Lesão Forçada", "Oponentes sofrem de lesões ignorando imunidades. (Arco de Incidente)"),
+        ("Misericórdia Ambígua", "Uma vez por rodada, tirará um aliado da frente de um golpe garantido e, durante a próxima rodada, o primeiro golpe direcionado ao oponente terá que fazer o mesmo com o inimigo. (Arcos de Incidente)"),
+        ("Valsa Venenosa", "Passa a ganhar metade da Velocidade dos oponentes na sua. (Arco de Desastre)"),
+        ("Campo de Misericórdia", "Seus oponentes rolam com desvantagem, mas as condições especiais não saem do grau 1. (Arco de Desastre)"),
+    ],
+    "Coletivista": [
+        ("Todos por Um", "Ao fazer uma Ação em Conjunto para defender o aliado, ganhe +25 de bônus por membro da ação em conjunto. (Arco Curto)"),
+        ("Unidos mais Fortes", "Em uma Ação em Conjunto para um contra-ataque, recebe +20 de dano por membro. (Arco Curto)"),
+        ("Trabalho em Equipe", "Role 1d4. Se tirar par, aumenta a capacidade máxima de pessoas numa Ação em Conjunto em +1 pelo resto desta rodada. (Arco Curto)"),
+        ("Efeito Mamada", "Para cada pessoa em uma Ação em Conjunto, ganha 20 de bônus. (Arco Curto)"),
+        ("Apoio Moral", "Caso escolha ajudar um aliado a bloquear um ataque, pode somar sua Vontade no Bloqueio. (Arco Grande)"),
+        ("Devolutiva", "Caso algum aliado seja alvo de um ataque, pode realizar um ataque para diminuir o dano que o aliado levaria (máximo 1/4 do dano). (Arco Grande)"),
+        ("Escalação", "Para cada aliado em campo, recebe +25 de Inteligência e Vontade. (Arco de Incidente)"),
+        ("Ressar", "Caso um aliado esteja em estado de Morrendo, pode somar Inteligência e Vontade para revivê-lo. (Arco de Incidente)"),
+        ("Poder da Amizade", "Dobra o bônus do caminho do Coletivismo e pode ter 2 aliados a mais. (Arco de Desastre)"),
+        ("Fogo Amigo Desligado", "Você e seus aliados não recebem efeito nem dano de Habilidades e Ataques de aliados de até nível 4. (Arco de Desastre)"),
+    ],
+    "Impulsividade": [
+        ("Sem Pensar", "Pode declarar um ataque antes de realizado; o adversário ganha +1 dado na reação, mas caso acerte, tem +20 de dano a cada 5 níveis. (Arco Curto)"),
+        ("Ataque Impulsivo", "Se atacar o inimigo mais próximo (ou o que te irritou mais) como sua Ação Padrão no primeiro turno, ganhe +25 de Velocidade a cada 10 níveis. (Arco Curto)"),
+        ("Tô com Pressa", "Pode realizar um Teste de Deslocamento como ação livre (intervalo de 2 turnos). (Arco Curto)"),
+        ("Ataque Frenético", "Ao ter realizado um Teste de Deslocamento, ganhe o resultado em Velocidade (1 uso a cada 5 turnos). (Arco Grande)"),
+        ("Movimento Fantasma", "Quando um ataque é direcionado a você, pode fazer um Teste de Velocidade. Caso passe, o adversário tem desvantagem em rolagens no próximo turno. (Arco Grande)"),
+        ("Estilo Descontrolado", "Se acertar o ataque, dê um movimento imediato e ganhe +50 de Velocidade; porém, caso erre, perca metade do Dano no próximo turno. (Arco de Incidente)"),
+        ("Ritmo Cardíaco", "A cada 50 no resultado de seu Teste de Deslocamento, recebe +15 de Velocidade. (Arco de Incidente)"),
+        ("Colapso Acelerado", "Seus testes de Deslocamento rolam o dobro de dados. (Arco de Desastre)"),
+        ("O Plano é o Ataque", "Pode rolar um Teste de Deslocamento +1d4 antes de cada ataque. Caso tire números pares no d4, o resultado do teste vai para Acerto; em números ímpares, vai para Dano. (Arco de Desastre)"),
+    ],
+    # Na página da Virtude Colosso, o livro apresenta apenas habilidades marcadas
+    # explicitamente como Faixa; por isso não há opções neste catálogo normal.
+    "Colosso": [],
+    "Persistente": [
+        ("Últimas Forças", "Ao estar para desmaiar, fique com o máximo de acúmulos."),
+        ("Ainda Consigo", "Se tirar falha crítica, aumente o limite de acúmulos em 2 (duração da batalha)."),
+        ("Negação à Derrota", "Todo crítico que levar, ganhe 4 acúmulos."),
+        ("Correntes Quebradas", "Pode sacrificar 20 pontos do seu maior atributo e aumentar seu limite de acúmulos em 3 (pode usar esta habilidade 3 vezes)."),
+        ("Obstinação", "A cada 100 de Vida perdida, ganhe 4 acúmulos."),
+        ("Escolhas em Momentos de Crise", "Se seu oponente tirar 2 críticos seguidos, poderá escolher entre ganhar 5 acúmulos ou aumentar o limite de acúmulos em 3."),
+        ("Força Interior", "Para cada 25 naturais do seu maior atributo, aumente o limite de acúmulos em 1."),
+        ("Forçar os Limites", "Para cada 25 do seu maior atributo natural, aumente o valor dos acúmulos em 10 pontos."),
+        ("Vitória Amarga", "Se ao vencer uma batalha estiver a ponto de desmaiar, aumente os acúmulos permanentemente em 5."),
+        ("Poder Interno", "Para cada nível de sua raça, aumente o valor dos acúmulos em +25."),
+    ],
+    "Redentor": [
+        ("Mãos Calmantes", "Um aliado não levará danos mentais por 2 rodadas (intervalo de 2 rodadas após o efeito passar)."),
+        ("Presença Reconfortante", "Caso um golpe acabasse com a Vida temporária e ainda causasse dano na Vida direta do aliado, seu aliado não tomará dano."),
+        ("Imagem Conturbada", "Caso tire crítico em uma ação contra um inimigo, ele receberá Confusão por 2 rodadas."),
+        ("Visão Angelical", "Caso você leve algum dano, pelo próximo turno seus aliados rolam com vantagem."),
+        ("Tristeza Profunda", "Caso um aliado tire fracasso no próximo turno, ele rolará com desvantagem."),
+        ("Velocidade Mestra", "Ao um aliado ser afligido por alguma condição de status negativa, role um teste de Velocidade (DT grau da condição de status x100); se passar, seu aliado não sofrerá desta condição."),
+        ("Escudo Divino", "Recupere 2d4x10 do escudo da Vida temporária de todos em campo no final do seu turno."),
+        ("Sussurros Angélicos", "Possa continuamente dar Sono a todos os inimigos enquanto sacrificar turnos. Se for acertado por um golpe, o efeito passa e não poderá mais usar esta habilidade pelo restante da batalha."),
+    ],
+    "Cativante": [
+        ("Alma da Festa", "Poderá ser alvo de todos os ataques inimigos durante o próximo turno; se fizer isso, sua Velocidade é dobrada e seus aliados ganham 2 níveis de Motivação."),
+        ("Força do Querer", "Quem receber 10 níveis de Motivação por sua causa poderá rolar com vantagem."),
+        ("Pulga Infame", "Faça com que um inimigo, ao tirar um resultado neutro, tenha que rolar 2 dados e troque a rolagem dele pelo pior resultado (intervalo de 3 rodadas)."),
+        ("Glorificação", "Aumente 5 níveis de Motivação de um aliado, porém ele será alvo de todos os inimigos por 2 rodadas."),
+        ("Seduzir o Dragão", "Role um teste de Vontade contra a Vontade de um alvo. Se passar, o alvo passará a rolar com desvantagem por dois turnos; se falhar, ele rolará com vantagem."),
+        ("Conexões Abrangentes", "Inimigos que tentarem te acertar rolam com desvantagem."),
+        ("A Queda da Estrela", "Caso entre em Morrendo, todos seus aliados passam a rolar com vantagem, seus críticos diminuem em 1 e eles ganham 5 níveis de Motivação."),
+        ("Bis", "Quando um aliado chegar a 15 níveis de Motivação, poderá receber +1 Ação Padrão ou Tática."),
+        ("Mestre da Torcida", "Os ganhos de níveis de Motivação são dobrados."),
+        ("Anatara Dekiru", "Escolha um aliado com Motivação; o valor da Motivação se converte dobrado em Acerto e Dano (um uso por batalha)."),
+    ],
+}
+
 TRILHAS_HAKI = {"armamento": "Armamento", "visao": "Visão", "rei": "Rei"}
 
 def criar_virtudes_padrao():
     return {
         nome: {"descricao": dados["descricao"], "efeito": dados["efeito"],
-               "habilidades": [], "haki": {trilha: [] for trilha in TRILHAS_HAKI}}
+               "habilidades": [], "habilidades_catalogo": [], "haki": {trilha: [] for trilha in TRILHAS_HAKI}}
         for nome, dados in TEXTOS_VIRTUDES.items()
     }
 
@@ -216,13 +389,14 @@ def carregar_ficha(upload):
             "descricao": padrao["descricao"],
             "efeito": padrao["efeito"],
             "habilidades": carregada.get("habilidades", []).copy(),
+            "habilidades_catalogo": carregada.get("habilidades_catalogo", []).copy(),
             "haki": haki_final,
         }
 
     # Limpa o estado visual dos checkboxes ao trocar/carregar uma ficha,
     # para que as escolhas da ficha anterior não prevaleçam sobre o JSON.
     for chave_widget in list(st.session_state.keys()):
-        if str(chave_widget).startswith("sel_haki_"):
+        if str(chave_widget).startswith(("sel_haki_", "catalogo_virtude_", "catalogo_haki_")):
             del st.session_state[chave_widget]
 
     st.session_state["virtudes"] = virtudes_final
@@ -290,6 +464,7 @@ else:
         _nome_novo = ALIASES_VIRTUDES.get(_nome, _nome)
         if _nome_novo in _virtudes_atualizadas:
             _virtudes_atualizadas[_nome_novo]["habilidades"] = _dados.get("habilidades", []).copy()
+            _virtudes_atualizadas[_nome_novo]["habilidades_catalogo"] = _dados.get("habilidades_catalogo", []).copy()
             _haki_salvo = _dados.get("haki", {})
             for _trilha in TRILHAS_HAKI:
                 _virtudes_atualizadas[_nome_novo]["haki"][_trilha] = list(_haki_salvo.get(_trilha, []))
@@ -1008,10 +1183,61 @@ with tab_virtude:
                                     st.rerun()
                 st.caption(f"{len(selecionadas)} de {len(opcoes)} habilidades adicionadas nesta trilha.")
 
+    # Catálogo de habilidades normais da Virtude (sem Faixas e sem Haki).
+    st.divider()
+    st.markdown("#### Habilidades da Virtude")
+    catalogo_virtude = VIRTUDE_HABILIDADES_CATALOGO.get(virtude_atual, [])
+    ids_catalogo = [f"virtude_{i}" for i in range(1, len(catalogo_virtude) + 1)]
+    habilidades_catalogo_escolhidas = dados_virtude.setdefault("habilidades_catalogo", [])
+    habilidades_catalogo_escolhidas[:] = [hid for hid in habilidades_catalogo_escolhidas if hid in ids_catalogo]
+
+    if not catalogo_virtude:
+        st.info("O Livro de Regras 1.4.0 não apresenta habilidades normais nesta Virtude; as opções listadas para ela são de Faixa e/ou Haki.")
+    else:
+        ids_disponiveis = [hid for hid in ids_catalogo if hid not in habilidades_catalogo_escolhidas]
+        if ids_disponiveis:
+            def rotulo_virtude_habilidade(habilidade_id):
+                numero = int(habilidade_id.rsplit("_", 1)[1])
+                nome_habilidade, _ = catalogo_virtude[numero - 1]
+                return nome_habilidade
+
+            escolha_virtude = st.selectbox(
+                "Catálogo de habilidades disponíveis",
+                options=ids_disponiveis,
+                index=None,
+                placeholder="Selecione uma habilidade para adicionar...",
+                format_func=rotulo_virtude_habilidade,
+                key=f"catalogo_virtude_{virtude_atual}"
+            )
+            if st.button("➕ Adicionar habilidade", key=f"add_virtude_catalogo_{virtude_atual}", disabled=escolha_virtude is None):
+                if escolha_virtude and escolha_virtude not in habilidades_catalogo_escolhidas:
+                    habilidades_catalogo_escolhidas.append(escolha_virtude)
+                st.rerun()
+        else:
+            st.success("Todas as habilidades normais desta Virtude já foram adicionadas.")
+
+        st.markdown("**Habilidades escolhidas**")
+        if not habilidades_catalogo_escolhidas:
+            st.caption("Nenhuma habilidade adicionada ainda. Use o catálogo acima para escolher.")
+        else:
+            for habilidade_id in list(habilidades_catalogo_escolhidas):
+                numero = int(habilidade_id.rsplit("_", 1)[1])
+                nome_habilidade, descricao_habilidade = catalogo_virtude[numero - 1]
+                with st.container(border=True):
+                    col_texto, col_remover = st.columns([8, 1])
+                    with col_texto:
+                        st.markdown(f"**{nome_habilidade}**")
+                        st.write(descricao_habilidade)
+                    with col_remover:
+                        st.write("")
+                        if st.button("🗑️", key=f"remove_virtude_catalogo_{virtude_atual}_{numero}", help="Remover habilidade"):
+                            habilidades_catalogo_escolhidas.remove(habilidade_id)
+                            st.rerun()
+        st.caption(f"{len(habilidades_catalogo_escolhidas)} de {len(catalogo_virtude)} habilidades normais adicionadas.")
+
     # Habilidades personalizadas antigas continuam disponíveis e não são apagadas.
     st.divider()
-    st.markdown("#### Habilidades personalizadas")
-    with st.expander("➕ Adicionar habilidade personalizada"):
+    with st.expander("Habilidades personalizadas antigas / adicionar manualmente"):
         st.text_input("Nome da Habilidade", key="nova_virtude_hab_nome")
         st.text_area("Descrição", key="nova_virtude_hab_desc", height=100)
         if st.button("Adicionar Habilidade", key="btn_add_virtude_hab"):
