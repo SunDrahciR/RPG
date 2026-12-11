@@ -462,6 +462,116 @@ st.markdown("""
 
 st.markdown("---")
 
+
+# ===============================
+# CATÁLOGO DE AKUMA NO MI — LIVRO 1.4.0
+# Cada árvore é independente; Paramecia Especial pode combinar árvores
+# Paramecia, respeitando a ordem de aquisição descrita no livro.
+# ===============================
+FRUTAS_CATALOGO = {
+    "Logia": [
+        ("Expandir Campo", "Expande o campo em 1d4 metros a cada 10 de Elemento. Dentro dele, o dano de golpes elementais aumenta em 5 por nível."),
+        ("Cura Elemental", "Recupera 1d50 de Vida a cada 50 de Elemento ao entrar em contato com uma fonte natural do seu Elemento."),
+        ("Reforço Elemental", "Golpes de Elemento ganham bônus de 15 a cada 5 níveis."),
+        ("Aumento de Campo", "Aumenta o campo de 1d6 para 2d6 e aumenta o bônus de 5 por nível para 10."),
+        ("Esquiva Logia", "Se seu Haki da Visão for maior que o do atacante, automaticamente esquiva pelo Efeito Logia."),
+        ("Reforço Elemental 2", "O bônus de Golpes Elementais aumenta de 20 a cada 5 turnos para 25."),
+        ("Aumento de Campo 2", "O bônus do Campo aumenta para 20 por nível; outras Logias recebem 10 por nível dentro da sua área."),
+        ("Reforço Elemental 3", "O bônus de Golpes Elementais muda para dobrar o resultado."),
+        ("Poder Total", "Recebe um Golpe Colossal de Liberação de Energia."),
+    ],
+    "Zoan Padrão": [
+        ("Transformação Bestial", "Elemento será adicionado em Força, Resistência e Velocidade ao ativar um Modo."),
+        ("Incremento Animal", "No Modo Híbrido, ganha +5 em Velocidade a cada 5 níveis. Na forma Completa, ganha +10 em Força e Resistência a cada 5 níveis."),
+        ("Rugido Animal", "Um golpe que usa Vontade e causa Dano Sonoro."),
+        ("Vigor Animal", "Os bônus dos Modos aumentam em +2 por nível."),
+        ("Masterização Bestial", "O Elemento será somado em Força, Resistência e Velocidade com +10 a cada 5 níveis ao ativar um Modo."),
+        ("Instinto Primitivo", "Ao ficar com menos da metade da Vida, ganha +20 em Força, Resistência e Velocidade a cada 5 níveis."),
+        ("Incremento Animal 2", "Forma Híbrida: ganha +5 em Força e Resistência a cada 5 níveis. Forma Completa: ganha +5 em Velocidade a cada 5 níveis."),
+        ("Perfeição Bestial", "O Elemento será somado em Força, Resistência e Velocidade com +25 a cada 5 níveis ao ativar um Modo."),
+        ("Dominância Animal", "Ao lutar contra outra Zoan com menos Elemento, dará x2 de Dano."),
+        ("Despertar Zoan", "Durante os Modos, os atributos dobram."),
+    ],
+    "Zoan Ancestral": [
+        ("Transformação Primitiva", "Elemento será adicionado em Força, Resistência e Velocidade com +2 a cada nível ao ativar um Modo."),
+        ("Incremento Jurássico", "No Modo Híbrido, ganha +7 de Velocidade a cada 5 níveis. Na forma Completa, ganha +12 de Força e Resistência a cada 5 níveis."),
+        ("Rugido Primitivo", "Um golpe que usa Vontade e causa Dano Sonoro. Contra Zoans Padrão, Minks e Homens-Peixes, causa +3 de Dano por nível."),
+        ("Vigor Ancestral", "Os bônus dos Modos aumentam em +3 por nível."),
+        ("Masterização Primitiva", "O Elemento será somado em Força, Resistência e Velocidade com +15 a cada 5 níveis ao ativar um Modo."),
+        ("Instinto Ancestral", "Ao ficar com menos da metade da Vida, ganha +25 em Força, Resistência e Velocidade a cada 5 níveis."),
+        ("Incremento Jurássico 2", "Forma Híbrida: ganha +10 em Força e Resistência a cada 5 níveis. Forma Completa: ganha +10 em Velocidade a cada 5 níveis."),
+        ("Perfeição Primitiva", "O Elemento será somado em Força, Resistência e Velocidade com +30 a cada 5 níveis ao ativar um Modo."),
+        ("Dominância Ancestral", "Ao lutar contra outra Zoan com menos Elemento, dará 2,5x de Dano."),
+        ("Despertar Zoan Ancestral", "Durante os Modos, os atributos ganham 2,5x."),
+    ],
+    "Zoan Kaiju": [
+        ("Transformação Kaiju", "Elemento será adicionado em Força, Resistência e Velocidade com +5 a cada nível ao ativar um Modo."),
+        ("Incremento Titânico", "No Modo Híbrido, ganha +9 em Velocidade e +14 de Força e Resistência a cada 5 níveis. Na forma Completa, ganha +20 de Força e Resistência a cada 5 níveis."),
+        ("Rugido Soberano", "Um golpe que usa Vontade e causa Dano Sonoro. Contra Zoans Padrão/Ancestrais, Minks e Homens-Peixes, causa +5 de Dano por nível."),
+        ("Vigor Abismal", "Os bônus dos Modos aumentam em +5 por nível."),
+        ("Masterização Kaiju", "O Elemento será somado em Força, Resistência e Velocidade com +20 a cada 5 níveis ao ativar um Modo."),
+        ("Instinto Kaiju", "Ao ficar com menos da metade da Vida, ganha +30 em Força, Resistência e Velocidade a cada 5 níveis."),
+        ("Incremento Titânico 2", "Forma Híbrida: ganha +15 de Força e Resistência a cada 5 níveis. Forma Completa: ganha +15 de Velocidade a cada 5 níveis."),
+        ("Perfeição Kaiju", "O Elemento será somado em Força, Resistência e Velocidade com o dobro do valor ao ativar um Modo."),
+        ("Dominância Titânica", "Ao lutar contra outra Zoan com menos Elemento, dará x3 de Dano."),
+        ("Despertar Zoan Kaiju", "Durante os Modos, os atributos ganham x3."),
+    ],
+    "Zoan Mitológica": [
+        ("Iluminação", "Ganha +3 de Dano por nível em Golpes Elementais."),
+        ("Benção Divina", "No Modo Híbrido, ganha +7 em Elemento e Velocidade a cada 5 níveis. Na Forma Completa, ganha +7 em Força, Resistência e Elemento a cada 5 níveis."),
+        ("Subjugação Celeste", "Se tiver mais Vontade que o Elemento de outra Zoan, desativará o Modo da Zoan inimiga por 2 turnos."),
+        ("Incremento Divino", "Os bônus dos Modos aumentam em 5 por nível."),
+        ("Dádiva dos Céus", "O Elemento será somado em Força, Resistência e Velocidade com +2 por nível ao ativar um Modo."),
+        ("Força Divina", "Ao ficar com menos da metade da Vida, ganha +10 em Força, Resistência, Elemento e Velocidade a cada 5 níveis."),
+        ("Masterização Divina", "Forma Híbrida: ganha +5 em Força, Elemento e Resistência a cada 5 níveis. Forma Completa: ganha +3 em Velocidade e Elemento a cada 5 níveis."),
+        ("Transformação Mitológica", "O Elemento será somado em Força, Resistência e Velocidade com o dobro do valor ao ativar um Modo."),
+        ("Soberania Divina", "Ao lutar contra outra Zoan com menos Elemento, dará x2,5 de Dano."),
+        ("Despertar Zoan Mitológica", "Durante os Modos, os atributos ganham +3x."),
+    ],
+    "Paramecia — Criação de Substância": [
+        ("Criar Barreira", "Permite criar barreiras resistentes para se defender de golpes. A Vida dessas barreiras é 1d20 para cada 10 de Elemento."),
+        ("Criação Substancial Básica", "Cria um Arsenal Grau 4 utilizando seu Elemento no lugar de M.A."),
+        ("Aumento Elemental", "Seus Golpes Elementais dão +1 de Dano por nível."),
+        ("Fortificar Barreira", "Suas barreiras aumentam para 2d20 de Vida para cada 15 de Elemento."),
+        ("Criação Substancial Intermediária", "Arsenais criados aumentam para Grau 2 utilizando seu Elemento no lugar de M.A."),
+        ("Invocação Elemental", "Gastando uma Ação Tática, cria um familiar com sua substância. Ele terá metade do seu Elemento como Vida, Força, Resistência e Velocidade; o Acerto do familiar é o mesmo do usuário."),
+        ("Ápice Defensivo", "Suas barreiras aumentam para 3d20 a cada 20 de Elemento e 1/4 do seu Elemento Total."),
+        ("Evolução Elemental", "Ações envolvendo sua fruta ganham +1,5x."),
+        ("Criação Substancial Máxima", "Arsenais criados aumentam para Grau Especial, utilizando seu Elemento no lugar de M.A."),
+        ("Despertar Paramecia C.S.", "Cria um campo de 2d4 para cada 10 de Elemento, recebe bônus de 20 por 5 níveis no Dano de Golpes Elementais e possui Acerto Garantido dentro do Terreno."),
+    ],
+    "Paramecia — Modificação Corporal": [
+        ("Incremento Corporal", "Consegue passar seu Elemento para outro atributo entre Força, Velocidade ou Resistência."),
+        ("Expansão Corpo-Elemental", "Pode dividir seu Elemento entre 2 atributos ou enviar para apenas 1 com bônus de +1 por nível."),
+        ("Aumento de Força", "Caso envie todo seu Elemento para Força, os Golpes se tornarão Grandes."),
+        ("Aumento de Velocidade", "Caso mande todo seu Elemento para Velocidade, ganhará uma Ação Tática Extra."),
+        ("Domínio Corporal", "Todo início de turno, tem uma Ação Extra para manusear seus Atributos."),
+        ("Aumento de Resistência", "Caso mande todo o Elemento para Resistência, o Dano que passou da Resistência será cortado pela metade."),
+        ("Masterização Corpo-Elemental", "Pode mandar o Elemento para 3 atributos diferentes; para 2 atributos, recebe +2 por nível de bônus; para 1 só, +3 por nível de bônus."),
+        ("Manipulação Corporal Completa", "Caso mande Elemento para algum atributo neste turno, ações envolvendo esse atributo ganham bônus de +1,5x."),
+        ("Ápice Corporal", "Ganha uma Ação Padrão Extra."),
+        ("Despertar Paramecia M.C.", "Todo Elemento que atribuir para outro atributo é dobrado, além de poder adicionar as características de sua fruta no ambiente."),
+    ],
+    "Paramecia — Manipulação Ambiental": [
+        ("Área de Alcance", "2d8 metros a cada 35 de Elemento; dentro desse campo, o dano de golpes elementais aumenta em +1 por nível."),
+        ("Comando de Área", "Todos os golpes dentro da Área são considerados Espaciais."),
+        ("Domínio de Força", "Dentro da Área, caso o golpe acerte alvos próximos de você, dá +10 de dano por 5 níveis."),
+        ("Incremento Espacial", "O bônus de Espacial é 60."),
+        ("Controle de Ambiente", "Espacial é usado como Dano e Acerto na Área."),
+        ("Acerto de Área", "Recebe 1d20 a cada 125 de Elemento + Espacial."),
+        ("Aumento de Área", "A área aumenta em 4d8 para cada 40 de Elemento e o bônus aumenta de +1 por nível para +2."),
+        ("Ápice Espacial", "Dentro da Área, o bônus de Espacial aumenta para 120."),
+        ("Masterização Espacial", "Gastando uma Ação Tática, pode fazer sua próxima Ação Padrão receber bônus de Liberação de Energia."),
+        ("Despertar Paramecia M.A.", "Pode imbuir seu poder em objetos e, ao utilizar esse objeto, receberá x2 nas ações."),
+    ],
+}
+
+FRUTAS_TIPOS = {
+    "Logia": ["Logia"],
+    "Zoan": ["Zoan Padrão", "Zoan Ancestral", "Zoan Kaiju", "Zoan Mitológica"],
+    "Paramecia": ["Paramecia — Criação de Substância", "Paramecia — Modificação Corporal", "Paramecia — Manipulação Ambiental", "Paramecia Especial"],
+}
+
 # ===============================
 # FUNÇÕES DE SALVAR/CARREGAR
 # ===============================
@@ -597,6 +707,17 @@ def carregar_ficha(upload):
 
     if "arsenal" in data:
         st.session_state["arsenal"] = data["arsenal"].copy()
+
+    fruta_salva = data.get("fruta", {})
+    st.session_state["fruta"] = {
+        "nome": fruta_salva.get("nome", ""),
+        "categoria": fruta_salva.get("categoria", "Logia"),
+        "arvore": fruta_salva.get("arvore", "Logia"),
+        "habilidades": fruta_salva.get("habilidades", {}).copy() if isinstance(fruta_salva.get("habilidades", {}), dict) else {},
+    }
+    for chave_widget in list(st.session_state.keys()):
+        if str(chave_widget).startswith(("fruta_", "catalogo_fruta_", "add_fruta_", "remove_fruta_")):
+            del st.session_state[chave_widget]
     return data
 
 
@@ -661,6 +782,8 @@ else:
     st.session_state["virtudes"] = _virtudes_atualizadas
 
 st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS_CATALOGO})
+st.session_state.setdefault("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}})
+st.session_state["fruta"].setdefault("habilidades", {})
 
 if "virtude_selecionada" not in st.session_state:
     st.session_state["virtude_selecionada"] = "Ardiloso"
@@ -1026,8 +1149,8 @@ with colC:
 st.markdown("---")
 st.header("Habilidades do Personagem")
 
-tab_passivas, tab_habilidades, tab_ataques, tab_modos, tab_virtude, tab_faixas = st.tabs(
-    ["Passivas", "Habilidades", "Ataques", "Modos", "Virtude", "Faixas"]
+tab_passivas, tab_habilidades, tab_ataques, tab_modos, tab_virtude, tab_faixas, tab_fruta = st.tabs(
+    ["Passivas", "Habilidades", "Ataques", "Modos", "Virtude", "Faixas", "Fruta"]
 )
 
 # ===============================
@@ -1532,6 +1655,155 @@ with tab_faixas:
     st.caption(f"{len(escolhidas_gerais)} de {dados_faixa['slots']} slots ocupados nesta Faixa (catálogo: {len(catalogo_geral)} técnicas).")
 
 
+def _render_fruta_tree(st, fruta_dados, arvore, elemento_atual):
+    catalogo = FRUTAS_CATALOGO.get(arvore, [])
+    if not catalogo:
+        st.warning("Esta árvore não possui habilidades próprias cadastradas; consulte as árvores Paramecia disponíveis.")
+        return
+
+    habilidades_escolhidas = fruta_dados.setdefault("habilidades", {}).setdefault(arvore, [])
+    ids = [f"fruta_{i}" for i in range(1, len(catalogo) + 1)]
+    habilidades_escolhidas[:] = [hid for hid in habilidades_escolhidas if hid in ids]
+
+    # O livro concede as duas primeiras habilidades gratuitamente (p. 6).
+    # A progressão da árvore libera novas opções a cada 25 pontos de Elemento;
+    # a primeira habilidade já faz parte da fruta por padrão (p. 15).
+    quantidade_liberada = min(len(catalogo), 2 + (elemento_atual // 25))
+    ids_liberados = ids[:quantidade_liberada]
+
+    # A primeira habilidade é recebida por padrão ao iniciar uma árvore.
+    if not habilidades_escolhidas:
+        habilidades_escolhidas.append(ids[0])
+    ids_disponiveis = [hid for hid in ids_liberados if hid not in habilidades_escolhidas]
+
+    st.markdown(f"#### {arvore}")
+    st.caption(f"Elemento atual: {elemento_atual} · {quantidade_liberada} de {len(catalogo)} habilidades liberadas nesta árvore.")
+    st.caption("As duas primeiras habilidades são gratuitas conforme a regra de Aptidões. Novas habilidades são liberadas pela evolução de Elemento.")
+
+    if ids_disponiveis:
+        def rotulo_fruta(habilidade_id):
+            numero = int(habilidade_id.rsplit("_", 1)[1])
+            return catalogo[numero - 1][0]
+        escolha = st.selectbox(
+            "Adicionar habilidade da fruta",
+            options=ids_disponiveis,
+            index=None,
+            placeholder="Selecione uma habilidade liberada...",
+            format_func=rotulo_fruta,
+            key=f"catalogo_fruta_{arvore}"
+        )
+        if st.button("➕ Adicionar habilidade", key=f"add_fruta_{arvore}", disabled=escolha is None):
+            if escolha and escolha not in habilidades_escolhidas:
+                habilidades_escolhidas.append(escolha)
+            st.rerun()
+    elif len(habilidades_escolhidas) >= quantidade_liberada:
+        st.info("Todas as habilidades atualmente liberadas já foram adicionadas.")
+
+    st.markdown("**Habilidades escolhidas**")
+    if not habilidades_escolhidas:
+        st.caption("Nenhuma habilidade adicionada.")
+    for habilidade_id in list(habilidades_escolhidas):
+        numero = int(habilidade_id.rsplit("_", 1)[1])
+        nome, descricao = catalogo[numero - 1]
+        with st.container(border=True):
+            col_texto, col_remover = st.columns([8, 1])
+            with col_texto:
+                st.markdown(f"**{nome}**")
+                st.write(descricao)
+                if numero <= 2:
+                    st.caption("Habilidade inicial/gratuita")
+            with col_remover:
+                st.write("")
+                if st.button("🗑️", key=f"remove_fruta_{arvore}_{numero}", help="Remover habilidade"):
+                    habilidades_escolhidas.remove(habilidade_id)
+                    st.rerun()
+    st.caption(f"{len(habilidades_escolhidas)} habilidade(s) selecionada(s) nesta árvore.")
+
+
+
+# ===============================
+# FRUTA — ÁRVORES DE HABILIDADES
+# ===============================
+with tab_fruta:
+    st.subheader("Akuma no Mi")
+    st.caption("Árvores e habilidades cadastradas conforme as páginas 15 a 18 do Livro de Regras 1.4.0.")
+
+    fruta_dados = st.session_state.setdefault("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}})
+    fruta_dados.setdefault("habilidades", {})
+    if "fruta_nome" not in st.session_state:
+        st.session_state["fruta_nome"] = fruta_dados.get("nome", "")
+    fruta_dados["nome"] = st.text_input("Nome da Fruta", key="fruta_nome")
+
+    categorias_fruta = list(FRUTAS_TIPOS.keys())
+    categoria_atual = fruta_dados.get("categoria", "Logia")
+    if categoria_atual not in categorias_fruta:
+        categoria_atual = "Logia"
+    categoria_atual = st.selectbox(
+        "Categoria da Fruta",
+        categorias_fruta,
+        index=categorias_fruta.index(categoria_atual),
+        key="fruta_categoria"
+    )
+    fruta_dados["categoria"] = categoria_atual
+
+    if categoria_atual == "Logia":
+        st.info("**Efeito Logia:** não recebe dano de golpes sem Haki. O campo e os bônus elementais evoluem conforme as habilidades da árvore.")
+    elif categoria_atual == "Zoan":
+        st.info("Zoans permitem assumir dois novos modos: Forma Híbrida e Forma Completa. Os bônus variam conforme o tipo de Zoan escolhido.")
+    elif categoria_atual == "Paramecia":
+        st.info("Paramecias podem criar substâncias, modificar a estrutura corporal ou manipular o ambiente. A Paramecia Especial pode seguir características de outras Paramecias.")
+
+    elemento_atual = int(st.session_state.get("sub_elemental", st.session_state.get("subatributos", {}).get("elemental", 0)) or 0)
+    arvores_disponiveis = FRUTAS_TIPOS[categoria_atual]
+    arvore_atual = fruta_dados.get("arvore", arvores_disponiveis[0])
+    if arvore_atual not in arvores_disponiveis:
+        arvore_atual = arvores_disponiveis[0]
+        fruta_dados["arvore"] = arvore_atual
+
+    # As árvores aparecem como sub-abas. Para Zoan e Paramecia, o jogador
+    # escolhe qual caminho corresponde à fruta do personagem.
+    if categoria_atual == "Logia":
+        aba_logia = st.tabs(["Árvore Logia"])[0]
+        with aba_logia:
+            _render_fruta_tree(st, fruta_dados, "Logia", elemento_atual)
+    elif categoria_atual == "Zoan":
+        abas_zoan = st.tabs(["Padrão", "Ancestral", "Kaiju", "Mitológica"])
+        for aba, arvore in zip(abas_zoan, arvores_disponiveis):
+            with aba:
+                if fruta_dados.get("arvore") == arvore:
+                    _render_fruta_tree(st, fruta_dados, arvore, elemento_atual)
+                else:
+                    st.info(f"Árvore selecionada atualmente: **{fruta_dados.get('arvore')}**.")
+                    if st.button(f"Usar árvore {arvore}", key=f"selecionar_fruta_{arvore}"):
+                        fruta_dados["arvore"] = arvore
+                        st.rerun()
+    else:
+        nomes_abas_paramecia = ["Criação de Substância", "Modificação Corporal", "Manipulação Ambiental", "Especial"]
+        abas_paramecia = st.tabs(nomes_abas_paramecia)
+        for aba, arvore in zip(abas_paramecia, arvores_disponiveis):
+            with aba:
+                if arvore == "Paramecia Especial":
+                    if fruta_dados.get("arvore") != arvore:
+                        st.info(f"Árvore selecionada atualmente: **{fruta_dados.get('arvore')}**.")
+                        if st.button("Usar Paramecia Especial", key="selecionar_fruta_paramecia_especial"):
+                            fruta_dados["arvore"] = arvore
+                            st.rerun()
+                    else:
+                        st.info("A Paramecia Especial pode enquadrar-se nas características das outras Paramecias e escolher habilidades de qualquer uma delas, seguindo os requisitos e a ordem.")
+                        arvores_especiais = arvores_disponiveis[:3]
+                        subabas_especiais = st.tabs(["Criação", "Corporal", "Ambiental"])
+                        for subaba, arvore_especial in zip(subabas_especiais, arvores_especiais):
+                            with subaba:
+                                _render_fruta_tree(st, fruta_dados, arvore_especial, elemento_atual)
+                elif fruta_dados.get("arvore") == arvore:
+                    _render_fruta_tree(st, fruta_dados, arvore, elemento_atual)
+                else:
+                    st.info(f"Árvore selecionada atualmente: **{fruta_dados.get('arvore')}**.")
+                    if st.button(f"Usar {arvore}", key=f"selecionar_fruta_{arvore}"):
+                        fruta_dados["arvore"] = arvore
+                        st.rerun()
+
+
 GRAUS_ARSENAL = {
     4: {"bonus": 12, "ma": 10},
     3: {"bonus": 25, "ma": 30},
@@ -1846,6 +2118,7 @@ ficha_data = {
     "virtude_selecionada": st.session_state["virtude_selecionada"],
     "virtudes": st.session_state["virtudes"],
     "faixas_gerais": st.session_state.get("faixas_gerais", {}),
+    "fruta": st.session_state.get("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}}),
 
     "arsenal": st.session_state["arsenal"]
 }
