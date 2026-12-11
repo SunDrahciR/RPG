@@ -573,6 +573,52 @@ FRUTAS_TIPOS = {
 }
 
 # ===============================
+# HABILIDADES DE ARMAS — LIVRO 1.4.0, PÁGINAS 22–23
+# ===============================
+# Estas habilidades só podem ser usadas com arsenais ofensivos.
+# A regra do livro concede uma escolha a cada 7 níveis.
+HABILIDADES_ARMAS_CATALOGO = [
+    ("Parry", "Faz um Teste de M.A. contra um ataque; caso passe da DT do Ataque, apara totalmente o dano em troca de duas roladas em dano de durabilidade.", ""),
+    ("Arremesso de Arma", "Ao arremessar sua arma, utiliza Força + Intelecto para acertar e causar dano. Para recuperar a arma, precisa de um teste de deslocamento e gastar sua Ação Tática.", ""),
+    ("Arremesso Dinâmico", "Ao arremessar uma arma leve, o crítico diminui em 1, mas não arranca membro.", "Arma leve"),
+    ("Necrose", "Se o alvo ficar com Sangramento por 4 turnos, também ficará com Veneno 2.", ""),
+    ("Foco", "Em uma Ação de Movimento, pode escolher usar esta habilidade para dar +25 de Dano por grau da arma, porém gastará 2 testes de Durabilidade se errar.", ""),
+    ("Golpe Certeiro", "Gastando uma rolagem de Durabilidade, o próximo golpe diminui o crítico para 19 e o alvo tem desvantagem no teste de Resistência do teste crítico.", ""),
+    ("Alto Risco", "No próximo golpe, dará +50 de dano por grau da arma. Porém, se errar, gastará 3 testes de Durabilidade e precisará fazer teste de Força igual ao dano que daria para tirá-la do chão.", ""),
+    ("Crítico Decadente", "Golpes corpo a corpo de armas pesadas têm o crítico 1 menor.", "Arma pesada"),
+    ("Boa e velha betisie", "Se fosse tirar fracasso duas rolagens seguidas, poderá rerrolar uma vez.", ""),
+    ("Golpe Bruto", "Requer metade do M.A. em Força para usar Armas Pesadas; ao cumprir esse requisito, também soma Força no cálculo de dano com a arma.", "Arma pesada; Força igual à metade do M.A."),
+    ("Criar Vínculo", "Tendo vínculo com a arma, ganha +20 de bônus com ela a cada grau.", ""),
+    ("Golpes Brutos", "Ao usar Ação Padrão completa, pode rolar um dado extra em ataques armados.", ""),
+    ("Incremento de Força", "Com armas pesadas, soma metade da Força como Acerto.", "Arma pesada; exclusivo com os outros Incrementos"),
+    ("Incremento de Velocidade", "Armas leves adicionam metade da Velocidade no Acerto.", "Arma leve; exclusivo com os outros Incrementos"),
+    ("Incremento de Manuseio de Arsenal", "Com armas médias, metade do M.A. entra no Acerto.", "Arma média; exclusivo com os outros Incrementos"),
+    ("Sangramento Profundo", "Ao obter sucesso no dado, causa Sangramento Grau 2 ao usar dano cortante.", "Dano cortante"),
+    ("Golpe Cruel", "Se o dano fizer o alvo chegar à metade da vida, aplica Fraqueza 1 por 2 turnos.", ""),
+    ("Perca Fantasma", "Se tirar crítico, mesmo sem arrancar membro, o alvo leva por 2 turnos a penalidade como se tivesse perdido o respectivo membro.", ""),
+    ("Amante de Pecados", "Armas amaldiçoadas dão o dobro de dano, mas você recebe o requisito de Manuseio de Arsenal como dano direto em sua Vida.", "Arma amaldiçoada"),
+    ("Projétil Mortal", "Armas com dano de projétil ganham +20 de dano por grau da arma.", "Arma de projétil"),
+    ("Devorador de Almas", "Cure 1/4 da sua Vida ao matar com uma arma amaldiçoada.", "Arma amaldiçoada"),
+    ("Golpe Limpo", "Armas leves dão dano dobrado se o inimigo estiver com menos da metade da Vida.", "Arma leve"),
+    ("Mente Firmada", "Se tiver mais Inteligência que M.A., ganha +20 de dano e Acerto por grau da arma.", "Inteligência maior que M.A."),
+    ("Impiedade", "A arma ganha +20 de dano por condição negativa inimiga.", ""),
+    ("Colecionista", "Para cada arma em campo, ganha +20 de dano.", ""),
+    ("Incremento de Acerto", "Armas de fogo somam metade do Acerto em dano.", "Arma de fogo; exclusivo com os outros Incrementos"),
+    ("Arma Sob Medida", "Armas médias ganham +20 de dano por grau.", "Arma média"),
+    ("Uga Buga", "Se sua Inteligência for zerada, armas com dano de impacto dão 5x mais dano. Nenhum outro atributo pode ser usado para Acerto.", "Dano de impacto; Inteligência zerada"),
+    ("Precisão Absoluta", "Gasta a Ação Padrão para ganhar +2,5x no Acerto do próximo ataque.", ""),
+    ("Regra das Ruas", "Golpes furtivos dão +15 de dano por condição negativa inimiga.", "Golpe furtivo"),
+    ("Cachorro Morto", "Inimigos com menos da metade da Vida ficam com Fraqueza 1 por 2 turnos ao receber dano de impacto por armas; a condição dura 1 turno a mais para cada grau da arma.", "Dano de impacto"),
+    ("Parry Shot", "Ao ser alvo de um ataque, pode gastar todas as balas da arma. Some Intelecto ao M.A. em um teste; caso o teste alcance 60% do dano que receberia, cancela o dano completo.", "Arma de fogo"),
+    ("Chuva de Bala", "Quando a arma descarregar, pode tirar 1d2; se tirar 2, pode recarregar sem gastar Ação Tática.", "Arma de fogo"),
+    ("Precisão", "Gastando a Ação Padrão, no próximo turno os dados 4 e 5 dessas armas são neutros, 13+ é Sucesso e 18+ é Crítico.", "Arma de fogo"),
+    ("Disparo Rápido", "Ao usar esta habilidade, pode rolar 1d2; caso tire 2, realiza 2 ataques não nomeados neste turno.", "Arma de fogo"),
+    ("Saque Rápido", "Rola 1d (quantidade de balas); cada número resulta em +2, aumentando em +2 para cada grau da arma, em um próximo ataque não nomeado.", "Arma de fogo"),
+    ("Pipoco", "Pode rolar 1d (quantidade de tiros escolhidos pelo atirador) x10; o resultado se torna o bônus de dano e Acerto do ataque.", "Arma de fogo"),
+    ("Franco Atirador", "Pode gastar a Ação Tática para ganhar +2x de Acerto; este Acerto específico não vai para o Dano.", "Arma de fogo"),
+]
+
+# ===============================
 # FUNÇÕES DE SALVAR/CARREGAR
 # ===============================
 def salvar_ficha(data):
@@ -707,6 +753,8 @@ def carregar_ficha(upload):
 
     if "arsenal" in data:
         st.session_state["arsenal"] = data["arsenal"].copy()
+    st.session_state["nivel_personagem"] = int(data.get("nivel_personagem", 1) or 1)
+    st.session_state["habilidades_armas"] = list(data.get("habilidades_armas", []))
 
     fruta_salva = data.get("fruta", {})
     st.session_state["fruta"] = {
@@ -716,7 +764,7 @@ def carregar_ficha(upload):
         "habilidades": fruta_salva.get("habilidades", {}).copy() if isinstance(fruta_salva.get("habilidades", {}), dict) else {},
     }
     for chave_widget in list(st.session_state.keys()):
-        if str(chave_widget).startswith(("fruta_", "catalogo_fruta_", "add_fruta_", "remove_fruta_")):
+        if str(chave_widget).startswith(("fruta_", "catalogo_fruta_", "add_fruta_", "remove_fruta_", "catalogo_habilidade_arma")):
             del st.session_state[chave_widget]
     return data
 
@@ -783,6 +831,10 @@ else:
 
 st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS_CATALOGO})
 st.session_state.setdefault("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}})
+st.session_state.setdefault("nivel_personagem", 1)
+st.session_state.setdefault("habilidades_armas", [])
+st.session_state.setdefault("nivel_personagem", 1)
+st.session_state.setdefault("habilidades_armas", [])
 st.session_state["fruta"].setdefault("habilidades", {})
 
 if "virtude_selecionada" not in st.session_state:
@@ -1149,8 +1201,8 @@ with colC:
 st.markdown("---")
 st.header("Habilidades do Personagem")
 
-tab_passivas, tab_habilidades, tab_ataques, tab_modos, tab_virtude, tab_faixas, tab_fruta = st.tabs(
-    ["Passivas", "Habilidades", "Ataques", "Modos", "Virtude", "Faixas", "Fruta"]
+tab_passivas, tab_habilidades, tab_ataques, tab_modos, tab_virtude, tab_faixas, tab_fruta, tab_habilidade_arma = st.tabs(
+    ["Passivas", "Habilidades", "Ataques", "Modos", "Virtude", "Faixas", "Fruta", "Habilidade de Arma"]
 )
 
 # ===============================
@@ -1814,6 +1866,73 @@ GRAUS_ARSENAL = {
 
 BONUS_AMALDICOADA = 1.5
 
+# ===============================
+# HABILIDADES DE ARMAS
+# ===============================
+with tab_habilidade_arma:
+    st.subheader("Habilidades de Armas")
+    st.caption("Conforme as páginas 22 e 23 do Livro de Regras 1.4.0. Estas habilidades só podem ser usadas com arsenais ofensivos.")
+
+    nivel = st.number_input("Nível do personagem", min_value=1, step=1, key="nivel_personagem")
+    limite_habilidades = nivel // 7
+    escolhidas = st.session_state.setdefault("habilidades_armas", [])
+    ids_validos = [f"arma_{i}" for i in range(1, len(HABILIDADES_ARMAS_CATALOGO) + 1)]
+    escolhidas[:] = [hid for hid in escolhidas if hid in ids_validos]
+
+    st.info(f"Pelo nível atual, você pode escolher **{limite_habilidades} habilidade(s)** de arma. Uma nova escolha é liberada a cada 7 níveis.")
+    st.caption("As habilidades selecionadas são do personagem e podem ser usadas com qualquer Arsenal Ofensivo compatível com os requisitos de cada habilidade.")
+
+    disponiveis = [hid for hid in ids_validos if hid not in escolhidas]
+    if len(escolhidas) >= limite_habilidades:
+        st.warning("Você atingiu o limite de habilidades de arma para o nível atual.")
+    elif disponiveis:
+        def rotulo_habilidade_arma(habilidade_id):
+            numero = int(habilidade_id.rsplit("_", 1)[1])
+            nome, _, _ = HABILIDADES_ARMAS_CATALOGO[numero - 1]
+            return nome
+
+        escolha_arma = st.selectbox(
+            "Catálogo de Habilidades de Armas",
+            options=disponiveis,
+            index=None,
+            placeholder="Selecione uma habilidade...",
+            format_func=rotulo_habilidade_arma,
+            key="catalogo_habilidade_arma"
+        )
+        if st.button("➕ Adicionar habilidade de arma", disabled=escolha_arma is None, key="add_habilidade_arma"):
+            if escolha_arma and escolha_arma not in escolhidas:
+                numero_escolha = int(escolha_arma.rsplit("_", 1)[1])
+                nome_escolha = HABILIDADES_ARMAS_CATALOGO[numero_escolha - 1][0]
+                grupo_incremento = {"Incremento de Força", "Incremento de Velocidade", "Incremento de Manuseio de Arsenal", "Incremento de Acerto"}
+                if nome_escolha in grupo_incremento and any(
+                    HABILIDADES_ARMAS_CATALOGO[int(hid.rsplit("_", 1)[1]) - 1][0] in grupo_incremento for hid in escolhidas
+                ):
+                    st.error("Você já escolheu uma habilidade da categoria Incremento; o livro impede escolher outra.")
+                else:
+                    escolhidas.append(escolha_arma)
+                    st.rerun()
+
+    st.markdown("**Habilidades escolhidas**")
+    if not escolhidas:
+        st.caption("Nenhuma habilidade de arma selecionada.")
+    for habilidade_id in list(escolhidas):
+        numero = int(habilidade_id.rsplit("_", 1)[1])
+        nome, descricao, requisito = HABILIDADES_ARMAS_CATALOGO[numero - 1]
+        with st.container(border=True):
+            col_texto, col_remover = st.columns([8, 1])
+            with col_texto:
+                st.markdown(f"**{nome}**")
+                st.write(descricao)
+                if requisito:
+                    st.caption(f"Requisito/compatibilidade: {requisito}")
+            with col_remover:
+                st.write("")
+                if st.button("🗑️", key=f"remove_habilidade_arma_{numero}", help="Remover habilidade"):
+                    escolhidas.remove(habilidade_id)
+                    st.rerun()
+    st.caption(f"{len(escolhidas)} de {limite_habilidades} escolhas utilizadas · {len(HABILIDADES_ARMAS_CATALOGO)} habilidades no catálogo.")
+
+
 def calcular_arsenal(grau, amaldicoada):
     bonus = GRAUS_ARSENAL[grau]["bonus"]
     ma = GRAUS_ARSENAL[grau]["ma"]
@@ -2120,6 +2239,8 @@ ficha_data = {
     "faixas_gerais": st.session_state.get("faixas_gerais", {}),
     "fruta": st.session_state.get("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}}),
 
+    "nivel_personagem": st.session_state.get("nivel_personagem", 1),
+    "habilidades_armas": st.session_state.get("habilidades_armas", []),
     "arsenal": st.session_state["arsenal"]
 }
 
