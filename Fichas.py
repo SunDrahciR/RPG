@@ -1,8 +1,18 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import json
 import hashlib
 from io import StringIO
 from io import BytesIO
+from pathlib import Path
+
+
+# Backup automático local: cada navegador mantém sua própria cópia da ficha.
+# O componente é servido junto com o app (pasta onepica_storage).
+_storage_component = components.declare_component(
+    "onepica_local_storage",
+    path=str(Path(__file__).parent / "onepica_storage")
+)
 
 # ===============================
 # DEFINIÇÕES DAS VIRTUDES
@@ -660,8 +670,13 @@ def salvar_ficha(data):
     )
 
 def carregar_ficha(upload):
-    stringio = StringIO(upload.getvalue().decode("utf-8"))
-    data = json.load(stringio)
+    # Aceita tanto o arquivo JSON enviado pelo usuário quanto os dados
+    # recuperados do armazenamento local do navegador.
+    if isinstance(upload, dict):
+        data = upload
+    else:
+        stringio = StringIO(upload.getvalue().decode("utf-8"))
+        data = json.load(stringio)
 
     # Campos simples
     for campo in [
@@ -829,6 +844,16 @@ chaves = [
     "historia", "aparencia", "anotacoes"
 ]
 
+_padroes_campos = {
+    "vida_maxima": 100,
+    "vida_atual": 100,
+    "versao": "V1",
+    "proficiencias": "Nenhuma",
+}
+for chave in chaves:
+    if chave not in st.session_state:
+        st.session_state[chave] = _padroes_campos.get(chave, "")
+
 if "imagem_personagem" not in st.session_state:
     st.session_state["imagem_personagem"] = None
 
@@ -914,6 +939,92 @@ if "vida_maxima" not in st.session_state or not isinstance(st.session_state["vid
 
 if "vida_atual" not in st.session_state or not isinstance(st.session_state["vida_atual"], int):
     st.session_state["vida_atual"] = 100
+
+
+def montar_ficha_data():
+    """Monta uma cópia serializável do estado atual da ficha."""
+    sa = st.session_state["subatributos"]
+    for chave in ["forca", "intelecto", "resistencia", "velocidade", "elemental", "ma", "vontade"]:
+        sa[chave] = st.session_state.get(f"sub_{chave}", sa.get(chave, 0))
+
+    dados = {
+        "nome": st.session_state["nome"],
+        "titulo": st.session_state["titulo"],
+        "afiliacao": st.session_state["afiliacao"],
+        "origem": st.session_state["origem"],
+        "imagem": None,
+        "raca": st.session_state["raca"],
+        "versao": st.session_state["versao"],
+        "hibrido_raca_primaria": st.session_state.get("hibrido_raca_primaria", ""),
+        "hibrido_versao_primaria": st.session_state.get("hibrido_versao_primaria", "V1"),
+        "hibrido_raca_secundaria": st.session_state.get("hibrido_raca_secundaria", ""),
+        "hibrido_versao_secundaria": st.session_state.get("hibrido_versao_secundaria", "V1"),
+        "vida_maxima": st.session_state["vida_maxima"],
+        "vida_atual": st.session_state["vida_atual"],
+        "subatributos": st.session_state["subatributos"],
+        "haki_armamento": st.session_state["haki_armamento"],
+        "haki_observacao": st.session_state["haki_observacao"],
+        "haki_conquistador": st.session_state["haki_conquistador"],
+        "anotacoes": st.session_state["anotacoes"],
+        "proficiencias": st.session_state["proficiencias"],
+        "estilo_luta": st.session_state["estilo_luta"],
+        "historia": st.session_state["historia"],
+        "aparencia": st.session_state["aparencia"],
+        "passivas": st.session_state["passivas"],
+        "habilidades": st.session_state["habilidades"],
+        "ataques": st.session_state["ataques"],
+        "modos": st.session_state["modos"],
+        "virtude_selecionada": st.session_state["virtude_selecionada"],
+        "virtudes": st.session_state["virtudes"],
+        "faixas_gerais": st.session_state.get("faixas_gerais", {}),
+        "fruta": st.session_state.get(
+            "fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}}
+        ),
+        "nivel_personagem": st.session_state.get("nivel_personagem", 1),
+        "habilidades_armas": st.session_state.get("habilidades_armas", []),
+        "arsenal": st.session_state["arsenal"],
+    }
+    if st.session_state.get("imagem_personagem"):
+        dados["imagem"] = st.session_state["imagem_personagem"].getvalue().decode("latin1")
+    return dados
+
+
+# O componente precisa ser executado ANTES dos widgets. Assim, uma ficha
+# recuperada não tenta alterar chaves de widgets que já foram instanciados.
+_storage_pronto = st.session_state.get("_onepica_storage_pronto", False)
+_storage_resultado = _storage_component(
+    storage_key="onepica_ficha_backup_v1",
+    payload=json.dumps(montar_ficha_data(), ensure_ascii=False),
+    ready=_storage_pronto,
+    key="onepica_local_storage_component"
+)
+
+if isinstance(_storage_resultado, dict) and not _storage_pronto:
+    _status_storage = _storage_resultado.get("status")
+    if _status_storage == "restore" and isinstance(_storage_resultado.get("data"), dict):
+        try:
+            carregar_ficha(_storage_resultado["data"])
+            st.session_state["_onepica_storage_pronto"] = True
+            st.session_state["_onepica_storage_restaurado"] = True
+            st.rerun()
+        except Exception as erro:
+            st.session_state["_onepica_storage_pronto"] = True
+            st.session_state["_onepica_storage_erro"] = str(erro)
+            st.rerun()
+    elif _status_storage in ("empty", "error"):
+        st.session_state["_onepica_storage_pronto"] = True
+        if _status_storage == "error":
+            st.session_state["_onepica_storage_erro"] = _storage_resultado.get("message", "Erro desconhecido")
+        st.rerun()
+
+if isinstance(_storage_resultado, dict) and _storage_pronto:
+    if _storage_resultado.get("status") == "write_error":
+        st.session_state["_onepica_storage_erro"] = _storage_resultado.get(
+            "message", "Não foi possível gravar o backup local."
+        )
+
+if st.session_state.get("_onepica_storage_erro"):
+    st.warning(f"Backup local: {st.session_state['_onepica_storage_erro']}")
 
 
 # ===============================
@@ -2278,79 +2389,13 @@ with st.container(border=True):
 # ===============================
 # SALVAR FICHA
 # ===============================
-sa = st.session_state["subatributos"]
-
-sa["forca"] = st.session_state.get("sub_forca", sa["forca"])
-sa["intelecto"] = st.session_state.get("sub_intelecto", sa["intelecto"])
-sa["resistencia"] = st.session_state.get("sub_resistencia", sa["resistencia"])
-sa["velocidade"] = st.session_state.get("sub_velocidade", sa["velocidade"])
-sa["elemental"] = st.session_state.get("sub_elemental", sa["elemental"])
-sa["ma"] = st.session_state.get("sub_ma", sa["ma"])
-sa["vontade"] = st.session_state.get("sub_vontade", sa["vontade"])
-
-ficha_data = {
-    "nome": st.session_state["nome"],
-    "titulo": st.session_state["titulo"],
-    "afiliacao": st.session_state["afiliacao"],
-    "origem": st.session_state["origem"],
-    "imagem": None,
-    
-    "raca": st.session_state["raca"],
-    "versao": st.session_state["versao"],
-    
-    "hibrido_raca_primaria": st.session_state.get(
-        "hibrido_raca_primaria",
-        ""
-    ),
-
-    "hibrido_versao_primaria": st.session_state.get(
-        "hibrido_versao_primaria",
-        "V1"
-    ),
-
-"hibrido_raca_secundaria": st.session_state.get(
-    "hibrido_raca_secundaria",
-    ""
-),
-
-"hibrido_versao_secundaria": st.session_state.get(
-    "hibrido_versao_secundaria",
-    "V1"
-),
-    
-    "vida_maxima": st.session_state["vida_maxima"],
-    "vida_atual": st.session_state["vida_atual"],
-    "subatributos": st.session_state["subatributos"],
-    
-    "haki_armamento": st.session_state["haki_armamento"],
-    "haki_observacao": st.session_state["haki_observacao"],
-    "haki_conquistador": st.session_state["haki_conquistador"],
-    "anotacoes": st.session_state["anotacoes"],
-
-    "proficiencias": st.session_state["proficiencias"],
-    "estilo_luta": st.session_state["estilo_luta"],
-
-    "historia": st.session_state["historia"],
-    "aparencia": st.session_state["aparencia"],
-
-    "passivas": st.session_state["passivas"],
-    "habilidades": st.session_state["habilidades"],
-    "ataques": st.session_state["ataques"],
-    "modos": st.session_state["modos"],
-    "virtude_selecionada": st.session_state["virtude_selecionada"],
-    "virtudes": st.session_state["virtudes"],
-    "faixas_gerais": st.session_state.get("faixas_gerais", {}),
-    "fruta": st.session_state.get("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}}),
-
-    "nivel_personagem": st.session_state.get("nivel_personagem", 1),
-    "habilidades_armas": st.session_state.get("habilidades_armas", []),
-    "arsenal": st.session_state["arsenal"]
-}
-
-if st.session_state.get("imagem_personagem"):
-    ficha_data["imagem"] = st.session_state["imagem_personagem"].getvalue().decode("latin1")
+ficha_data = montar_ficha_data()
 
 
 st.markdown("---")
 salvar_ficha(ficha_data)
+if st.session_state.get("_onepica_storage_restaurado"):
+    st.caption("Backup local recuperado neste navegador.")
+    st.session_state["_onepica_storage_restaurado"] = False
+st.caption("Backup automático ativo neste navegador. Continue usando o download JSON como cópia extra.")
 st.caption("Versão 5.0 — Ficha Interativa de Personagem | OnePica RPG")
