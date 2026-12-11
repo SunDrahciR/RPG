@@ -960,25 +960,53 @@ with tab_virtude:
             st.markdown(f"#### Trilha do {TRILHAS_HAKI[chave_trilha]}")
             opcoes = HAKI_CATALOGO.get(virtude_atual, {}).get(chave_trilha, [])
             selecionadas = dados_virtude["haki"].setdefault(chave_trilha, [])
+
+            # Mantém apenas IDs válidos do catálogo, sem apagar outras trilhas.
+            ids_disponiveis = [f"{chave_trilha}_{idx}" for idx in range(1, len(opcoes) + 1)]
+            selecionadas[:] = [hid for hid in selecionadas if hid in ids_disponiveis]
+
             if not opcoes:
                 st.warning("Não há habilidades cadastradas para esta trilha.")
-            for idx, descricao in enumerate(opcoes, start=1):
-                habilidade_id = f"{chave_trilha}_{idx}"
-                ativo = habilidade_id in selecionadas
-                with st.container(border=True):
-                    col_texto, col_check = st.columns([8, 1])
-                    with col_texto:
-                        st.markdown(f"**Habilidade {idx}**")
-                        st.write(descricao)
-                    with col_check:
-                        novo_estado = st.checkbox("Selecionar", value=ativo,
-                            key=f"sel_haki_{virtude_atual}_{chave_trilha}_{idx}",
-                            label_visibility="collapsed")
-                    if novo_estado and habilidade_id not in selecionadas:
-                        selecionadas.append(habilidade_id)
-                    elif not novo_estado and habilidade_id in selecionadas:
-                        selecionadas.remove(habilidade_id)
-            st.caption(f"{len(selecionadas)} de {len(opcoes)} habilidades selecionadas nesta trilha.")
+            else:
+                disponiveis = [hid for hid in ids_disponiveis if hid not in selecionadas]
+                if disponiveis:
+                    def rotulo_habilidade(habilidade_id):
+                        numero = int(habilidade_id.rsplit("_", 1)[1])
+                        return f"Habilidade {numero} — {opcoes[numero - 1]}"
+
+                    escolha = st.selectbox(
+                        "Catálogo de habilidades disponíveis",
+                        options=disponiveis,
+                        index=None,
+                        placeholder="Selecione uma habilidade para adicionar...",
+                        format_func=rotulo_habilidade,
+                        key=f"catalogo_haki_{virtude_atual}_{chave_trilha}"
+                    )
+                    if st.button("➕ Adicionar habilidade", key=f"add_haki_{virtude_atual}_{chave_trilha}", disabled=escolha is None):
+                        if escolha and escolha not in selecionadas:
+                            selecionadas.append(escolha)
+                        st.rerun()
+                else:
+                    st.success("Todas as habilidades deste catálogo já foram adicionadas.")
+
+                st.divider()
+                st.markdown("**Habilidades escolhidas**")
+                if not selecionadas:
+                    st.caption("Nenhuma habilidade adicionada ainda. Use o catálogo acima para escolher.")
+                else:
+                    for habilidade_id in list(selecionadas):
+                        numero = int(habilidade_id.rsplit("_", 1)[1])
+                        with st.container(border=True):
+                            col_texto, col_remover = st.columns([8, 1])
+                            with col_texto:
+                                st.markdown(f"**Habilidade {numero}**")
+                                st.write(opcoes[numero - 1])
+                            with col_remover:
+                                st.write("")
+                                if st.button("🗑️", key=f"remove_haki_{virtude_atual}_{chave_trilha}_{numero}", help="Remover habilidade"):
+                                    selecionadas.remove(habilidade_id)
+                                    st.rerun()
+                st.caption(f"{len(selecionadas)} de {len(opcoes)} habilidades adicionadas nesta trilha.")
 
     # Habilidades personalizadas antigas continuam disponíveis e não são apagadas.
     st.divider()
