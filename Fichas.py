@@ -639,6 +639,17 @@ PROFICIENCIAS_CATALOGO = {
 # ===============================
 # FUNÇÕES DE SALVAR/CARREGAR
 # ===============================
+def limpar_estado_editores(*prefixos):
+    """Remove valores temporários de editores indexados após mudanças nas listas.
+
+    Os índices das listas podem mudar após adicionar/remover itens. Sem limpar
+    essas chaves, um widget antigo pode acabar associado a outro registro.
+    """
+    for chave in list(st.session_state.keys()):
+        if any(str(chave).startswith(prefixo) for prefixo in prefixos):
+            del st.session_state[chave]
+
+
 def salvar_ficha(data):
     json_data = json.dumps(data, ensure_ascii=False, indent=4)
     st.download_button(
@@ -759,14 +770,18 @@ def carregar_ficha(upload):
             itens = haki_salvo.get(trilha, []) if isinstance(haki_salvo, dict) else []
             # Aceita somente identificadores/textos que ainda existam no catálogo.
             haki_final[trilha] = list(itens) if isinstance(itens, list) else []
-        virtudes_final[nome] = {
-            "descricao": padrao["descricao"],
-            "efeito": padrao["efeito"],
-            "habilidades": carregada.get("habilidades", []).copy(),
-            "habilidades_catalogo": carregada.get("habilidades_catalogo", []).copy(),
-            "faixas": carregada.get("faixas", []).copy(),
-            "haki": haki_final,
-        }
+        # Começa pelos padrões, mescla a ficha salva e normaliza somente
+        # os campos conhecidos; assim campos futuros/extra não são descartados.
+        virtude_mesclada = dict(padrao)
+        if isinstance(carregada, dict):
+            virtude_mesclada.update(carregada)
+        virtude_mesclada["descricao"] = padrao["descricao"]
+        virtude_mesclada["efeito"] = padrao["efeito"]
+        virtude_mesclada["habilidades"] = list(virtude_mesclada.get("habilidades", []))
+        virtude_mesclada["habilidades_catalogo"] = list(virtude_mesclada.get("habilidades_catalogo", []))
+        virtude_mesclada["faixas"] = list(virtude_mesclada.get("faixas", []))
+        virtude_mesclada["haki"] = haki_final
+        virtudes_final[nome] = virtude_mesclada
 
     # Limpa o estado visual dos checkboxes ao trocar/carregar uma ficha,
     # para que as escolhas da ficha anterior não prevaleçam sobre o JSON.
@@ -788,7 +803,6 @@ def carregar_ficha(upload):
 
     if "arsenal" in data:
         st.session_state["arsenal"] = data["arsenal"].copy()
-    st.session_state["nivel_personagem"] = int(data.get("nivel_personagem", 1) or 1)
     st.session_state["habilidades_armas"] = list(data.get("habilidades_armas", []))
 
     fruta_salva = data.get("fruta", {})
@@ -848,21 +862,38 @@ for key, default in {
     if key not in st.session_state:
         st.session_state[key] = default.copy()
 
-if "virtudes" not in st.session_state:
-    st.session_state["virtudes"] = criar_virtudes_padrao()
-else:
-    # Normaliza fichas já carregadas na sessão para a estrutura atual.
+# Inicializa/migra Virtudes apenas uma vez por sessão.
+# Antes, este bloco reconstruía o dicionário inteiro em TODO rerun do Streamlit.
+# Isso podia descartar campos adicionais e referências aninhadas durante edições.
+if not st.session_state.get("_virtudes_migradas_v2", False):
+    _virtudes_originais = st.session_state.get("virtudes")
     _virtudes_atualizadas = criar_virtudes_padrao()
-    for _nome, _dados in st.session_state["virtudes"].items():
-        _nome_novo = ALIASES_VIRTUDES.get(_nome, _nome)
-        if _nome_novo in _virtudes_atualizadas:
-            _virtudes_atualizadas[_nome_novo]["habilidades"] = _dados.get("habilidades", []).copy()
-            _virtudes_atualizadas[_nome_novo]["habilidades_catalogo"] = _dados.get("habilidades_catalogo", []).copy()
-            _virtudes_atualizadas[_nome_novo]["faixas"] = _dados.get("faixas", []).copy()
-            _haki_salvo = _dados.get("haki", {})
-            for _trilha in TRILHAS_HAKI:
-                _virtudes_atualizadas[_nome_novo]["haki"][_trilha] = list(_haki_salvo.get(_trilha, []))
+
+    if isinstance(_virtudes_originais, dict):
+        for _nome, _dados in _virtudes_originais.items():
+            _nome_novo = ALIASES_VIRTUDES.get(_nome, _nome)
+            if _nome_novo not in _virtudes_atualizadas or not isinstance(_dados, dict):
+                continue
+
+            # Preserva todos os campos já existentes, inclusive os que não
+            # fazem parte do catálogo atual, em vez de copiar só alguns campos.
+            _virtude_mesclada = dict(_virtudes_atualizadas[_nome_novo])
+            _virtude_mesclada.update(_dados)
+            _virtude_mesclada.setdefault("habilidades", [])
+            _virtude_mesclada.setdefault("habilidades_catalogo", [])
+            _virtude_mesclada.setdefault("faixas", [])
+            _haki_salvo = _virtude_mesclada.get("haki", {})
+            if not isinstance(_haki_salvo, dict):
+                _haki_salvo = {}
+            _virtude_mesclada["haki"] = {
+                _trilha: list(_haki_salvo.get(_trilha, []))
+                if isinstance(_haki_salvo.get(_trilha, []), (list, tuple)) else []
+                for _trilha in TRILHAS_HAKI
+            }
+            _virtudes_atualizadas[_nome_novo] = _virtude_mesclada
+
     st.session_state["virtudes"] = _virtudes_atualizadas
+    st.session_state["_virtudes_migradas_v2"] = True
 
 st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS_CATALOGO})
 st.session_state.setdefault("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}})
@@ -1267,6 +1298,7 @@ def adicionar_passiva():
             "nome": nome,
             "descricao": desc
         })
+        limpar_estado_editores("edit_passiva_", "save_passiva_", "del_passiva_")
         st.session_state["nova_passiva_nome"] = ""
         st.session_state["nova_passiva_desc"] = ""
 
@@ -1302,11 +1334,13 @@ with tab_passivas:
                         "nome": st.session_state[key_nome],
                         "descricao": st.session_state[key_desc]
                     }
+                    limpar_estado_editores("edit_passiva_", "save_passiva_", "del_passiva_")
                     st.rerun()
 
             with col2:
                 if st.button("🗑 Remover", key=f"del_passiva_{i}"):
                     st.session_state["passivas"].pop(i)
+                    limpar_estado_editores("edit_passiva_", "save_passiva_", "del_passiva_")
                     st.rerun()
 
 # ===============================
@@ -1322,6 +1356,7 @@ def adicionar_habilidade():
             "nome": nome,
             "descricao": desc
         })
+        limpar_estado_editores("edit_hab_", "save_hab_", "del_hab_")
         st.session_state["nova_hab_nome"] = ""
         st.session_state["nova_hab_desc"] = ""
 
@@ -1357,11 +1392,13 @@ with tab_habilidades:
                         "nome": st.session_state[key_nome],
                         "descricao": st.session_state[key_desc]
                     }
+                    limpar_estado_editores("edit_hab_", "save_hab_", "del_hab_")
                     st.rerun()
 
             with col2:
                 if st.button("🗑 Remover", key=f"del_hab_{i}"):
                     st.session_state["habilidades"].pop(i)
+                    limpar_estado_editores("edit_hab_", "save_hab_", "del_hab_")
                     st.rerun()
 # ===============================
 # ATAQUES
@@ -1380,6 +1417,7 @@ def adicionar_ataque():
             "tipo": tipo,
             "descricao": desc
         })
+        limpar_estado_editores("edit_atk_", "save_atk_", "del_atk_")
 
         st.session_state["novo_atk_nome"] = ""
         st.session_state["novo_atk_bonus"] = ""
@@ -1434,11 +1472,13 @@ with tab_ataques:
                         "tipo": st.session_state[key_tipo],
                         "descricao": st.session_state[key_desc]
                     }
+                    limpar_estado_editores("edit_atk_", "save_atk_", "del_atk_")
                     st.rerun()
 
             with col2:
                 if st.button("🗑 Remover", key=f"del_atk_{i}"):
                     st.session_state["ataques"].pop(i)
+                    limpar_estado_editores("edit_atk_", "save_atk_", "del_atk_")
                     st.rerun()
 
 # ===============================
@@ -1458,6 +1498,7 @@ def adicionar_modo():
             "efeito": efeito,
             "descricao": desc
         })
+        limpar_estado_editores("edit_modo_", "save_modo_", "del_modo_")
 
         st.session_state["novo_modo_nome"] = ""
         st.session_state["novo_modo_condicao"] = ""
@@ -1514,11 +1555,13 @@ with tab_modos:
                         "efeito": st.session_state[key_efeito],
                         "descricao": st.session_state[key_desc]
                     }
+                    limpar_estado_editores("edit_modo_", "save_modo_", "del_modo_")
                     st.rerun()
         
             with col2:
                 if st.button("🗑 Remover", key=f"del_modo_{i}"):
                     st.session_state["modos"].pop(i)
+                    limpar_estado_editores("edit_modo_", "save_modo_", "del_modo_")
                     st.rerun()
 
     # ===============================
@@ -2032,6 +2075,7 @@ def add_arsenal():
         "habilidade_despertada": habilidade if despertada else "",
         "descricao": descricao
     })
+    limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
 
     st.session_state["novo_arsenal_nome"] = ""
     st.session_state["novo_arsenal_tipo"] = ""
@@ -2191,11 +2235,13 @@ if st.session_state["arsenal"]:
                         "habilidade_despertada": st.session_state[key_hab_despertada] if st.session_state[key_despertada] else "",
                         "descricao": st.session_state[key_desc]
                     }
+                    limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
                     st.rerun()
     
             with col2:
                 if st.button("🗑 Remover", key=f"del_arsenal_{i}"):
                     st.session_state["arsenal"].pop(i)
+                    limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
                     st.rerun()
 
 # ===============================
