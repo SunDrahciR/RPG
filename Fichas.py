@@ -227,12 +227,195 @@ VIRTUDE_HABILIDADES_CATALOGO = {
     ],
 }
 
+
+# Faixas específicas das Virtudes (somente o conteúdo da coluna "- Faixas" do livro).
+# Formato: (Faixa, nome, descrição). Haki e técnicas gerais não entram neste catálogo.
+FAIXAS_VIRTUDE_CATALOGO = {
+"Ardiloso": [
+("Branca","Visão Intermitente","Passará a ganhar +20 de Dano nos próximos 2 turnos. (Arco Curto)"),
+("Branca","Pés de Pena","Após se esquivar, automaticamente entra em modo furtivo. (Arco Curto)"),
+("Cinza","Golpe Baixo","Para cada 5 níveis, ganha +50 de dano neste golpe. (Arco Curto)"),
+("Cinza","Sobressair","Perde o debuff desse golpe e, para cada 5 níveis, dá +20 de dano. (Arco Curto)"),
+("Verde","Crítico Mortal","O crítico se torna 2,5x e o crítico para arrancar membro é 1 menor. (Arco Grande)"),
+("Verde","Contra-Ataque Fulminante","O bônus do Contra-Ataque também conta para o Dano. (Arco Grande)"),
+("Vermelha","Soco Hipotético","O Acerto é dobrado e ganha +50 de Dano a cada 10 níveis. (Arco de Incidente)")],
+"Protetor": [
+("Branca","Pele de Pedra","Além do bônus original, ao ser acertado, Armas perdem 1 dado respectivo a mais e a DT de Sangramento passa a ser 17+ no dado. (Arco Curto)"),
+("Branca","Visão Intermitente","Pode gastar ação padrão; terá +20 em ações de sacrifício para cada 10 níveis e +45 de Resistência nessas ações. (Arco Curto)"),
+("Cinza","Resiliência de Sangue","Caso o crítico inimigo seja 19 ou menos, role 2d4. Caso tire 1 em um deles, retorna o crítico do inimigo ao original. (Arco Curto)"),
+("Cinza","Punho de Ferro","Além do efeito original, com 17+ em teste de bloqueio ganha Resistência de Aço; se já tiver, ganha +20 de Resistência a cada 45 de Resistência natural. (Arco Curto)"),
+("Verde","Corpo Fechado","Além do efeito original, em qualquer ação defensiva, role o dobro de dados. (Arco Grande)"),
+("Verde","Contenção Muscular","Além do efeito original, ao bloquear 60% do dano, pode prender o oponente usando Resistência em vez de Força. (Arco Grande)"),
+("Vermelha","Sacrifício Total","Além do efeito original, pode usar os bônus em Ações Defensivas, mantendo os malefícios. (Arco de Desastre)"),
+("Vermelha","Muralha","Diferente do efeito original, role 3d8. Com 1 ou 8 em um deles, não é afetado por habilidades e ignora 75% do dano. (Arco de Desastre)")],
+"Brutal": [
+("Branca","Crítico Vital","Além do efeito original, o alvo tem desvantagem em testes para resistir a perdas de membro. (Arco Curto)"),
+("Branca","Foco Letal","Diferente do original, gasta a ação tática do turno e a do próximo, em vez da padrão. (Arco Curto)"),
+("Cinza","Golpe Destrutivo","Além do efeito original, também passa a causar Sangramento Grau 2. (Arco Curto)"),
+("Cinza","Golpe Baixo","Diferente do efeito original, cede esta e a próxima ação tática e aumenta o efeito por 3 turnos. (Arco Curto)"),
+("Verde","Crítico Mortal","Além do efeito original, críticos dão +20 de dano para cada 5 níveis e arrancam membros com 19+. (Arco Grande)"),
+("Verde","Combate Fechado","Passa a ser 2x de dano e recebe Fraqueza grau 2; gastando ação padrão, dura 2 turnos, mas depois fica Fadigado. (Arco Grande)"),
+("Azul","Resiliência Total","A Penalidade do Estado de Lesão se converte em bônus nos resultados de Dano. (Arco de Incidente)"),
+("Azul","Golpe Máximo","No próximo turno, ficará Fadigado em vez de sacrificar o turno atual, e o oponente fica com Sangramento grau 3. (Arco de Incidente)"),
+("Vermelha","Sacrifício Total","Diferente do original, aumenta para 3,5x; role 1d8 e com 1 ou 8 não ficará Fadigado. (Arco de Desastre)"),
+("Vermelha","Speedblitz","Diferente do original, gasta a ação tática deste e do próximo turno, e soma Força no Acerto e em Velocidade. (Arco de Desastre)")],
+"Sagacidade": [
+("Branca","Pés de Pena","Além do efeito original, rola 1 dado a mais em Esquiva e +1 dado em Deslocamento da habilidade. (Arco Curto)"),
+("Branca","Visão Intermitente","Diferente do efeito original, gasta ação tática e ganha +2 em Intelecto e Velocidade para cada 2 níveis. (Arco Curto)"),
+("Cinza","Sucesso Vigente","Além do efeito original, tirando 15+ o próximo golpe também soma o dano perdido pela Virtude em Intelecto. (Arco Curto)"),
+("Cinza","Sobressair","Diferente do efeito original, poderá dar um golpe nomeado. (Arco Curto)"),
+("Verde","Movimentação de Disparo","Além do efeito original, ganha uma rerrolagem de esquiva a cada 2 turnos. (Arco Grande)"),
+("Verde","Contra-Ataque Fulminante","Além do efeito original, no contra-ataque, some metade da Velocidade no Intelecto nesta ação. (Arco Grande)"),
+("Azul","Sucesso Proclamado","Além do efeito original, pode ser usado +1 vez em sequência. (Arco Incidente)"),
+("Azul","Golpe Certeiro","O número tirado x10 vira aumento em Velocidade; pode substituir caso tire um número melhor. (Arco Incidente)"),
+("Vermelha","Leitura de Campo","Além do efeito original, para cada movimentação aliada ganha +5 de Intelecto (duração da batalha). (Arco de Desastre)"),
+("Vermelha","Speedblitz","Pode gastar a ação tática para fazer o efeito durar 3 turnos. (Arco de Desastre)")],
+"Honrado": [
+("Branca","Foco Letal","Além do efeito original, caso seja seu primeiro golpe, ativa com ação tática. (Arco Curto)"),
+("Branca","Pele de Pedra","Além do efeito original, pode fazer Teste de Vontade (DT: último golpe recebido); se passar, diminui em 1 o grau de Sangramento. (Arco Curto)"),
+("Cinza","Sucesso Vigente","Além do efeito original, suas ações neutras ganham metade de sua Vontade por um turno. (Arco Curto)"),
+("Cinza","Golpe Baixo","Ao ceder um turno, diminui pela metade os próximos dois golpes que te acertarem. (Arco Curto)"),
+("Verde","Contenção Muscular","Durante os turnos presos, o alvo leva sua Vontade como Dano. (Arco Grande)"),
+("Verde","Combate Fechado","Sua Vontade conta como Resistência e não é afetada durante o Combate Fechado. (Arco Grande)"),
+("Verde","Sucesso Proclamado","Enquanto a diferença de HP na batalha for menor que 1/4, ganha um dado a mais ao rerolar. (Arco de Incidente)"),
+("Azul","Golpe Titânico","Ao acertar um golpe 15+ no dado, dá sua Vontade natural como dano por 3 turnos. (Arco de Incidente)"),
+("Vermelha","Soco Hipotético","Você avisa o oponente do golpe; o resultado da reação dele é dobrado e você ganha +15 de Vontade para cada 2 níveis. (Arco de Desastre)"),
+("Vermelha","Sacrifício Total","Diferente do efeito original, ganha x4 e metade de sua Vontade, e Fadigado só por 1 turno. (Arco de Desastre)")],
+"Duelista": [
+("Branca","Fluxo Constante","Tem efeito original, mas em duelo equilibrado o dano aumenta +3 para cada 2 níveis. (Arco Curto)"),
+("Branca","Visão Intermitente","Em duelo direto, recebe também +5 por cada Esquiva feita com sucesso durante esse efeito. (Arco Curto)"),
+("Cinza","Sucesso Vigente","Em Duelo Justo, seu crítico diminui em 1. (Arco Curto)"),
+("Cinza","Sobressair","O golpe passa a causar x2,5 em crítico. (Arco Curto)"),
+("Verde","Crítico Mortal","Em Duelo Justo, cause x3 de dano em críticos e reduza a Resistência do alvo em 10 por crítico acertado. (Arco Grande)"),
+("Verde","Combate Fechado","Pode permanecer com a Fraqueza por mais turnos e seu crítico diminui em 1 enquanto mantiver a Fraqueza. (Arco Grande)"),
+("Azul","Golpe Certeiro","Bônus muda para x2 e ignora metade da Esquiva do alvo. (Arco de Incidente)"),
+("Azul","Golpe Máximo","Crítico diminui em 1 e pode carregar o ataque para ganhar o bônus de Liberação de Energia. (Arco de Incidente)"),
+("Vermelha","Speedblitz","Dobra o Acerto e não pode ser contra-atacado. (Arco de Desastre)"),
+("Vermelha","Soco Hipotético","Em Duelo Justo, se o alvo falhar, perde a reação e rola com desvantagem nos próximos 3 turnos; seu ataque ignora reações no próximo turno. (Arco de Desastre)")],
+"Determinação": [
+("Branca","Fluxo Constante","Além do efeito original, caso tire 15+, o próximo sucesso ocorre com 14; o bônus aumenta +25 para cada 10 níveis. (Arco Curto)"),
+("Branca","Foco Letal","Além do funcionamento original, recebe +1,5 em Resistência até o próximo turno. (Arco Curto)"),
+("Cinza","Resiliência de Sangue","Além do efeito padrão, uma vez por batalha pode reduzir o Grau do Sangramento em 1. (Arco Curto)"),
+("Cinza","Sobressair","Além do funcionamento original, se acertar o golpe, recebe +10 de Resistência por número no dado até o final do próximo turno. (Arco Curto)"),
+("Verde","Contra-Ataque Fulminante","Caso erre o contra-ataque, some o bônus duas vezes no próximo turno. (Arco Grande)"),
+("Verde","Combate Fechado","O bônus de Dano aumenta para +75 para cada 12 níveis; se acertar, pode manter o efeito até o próximo turno. (Arco Grande)"),
+("Azul","Sucesso Proclamado","Além do funcionamento original, a rolagem passa a ser feita com 1d+; se o resultado for 15+, recebe +35 de bônus por 7 níveis. (Arco de Incidente)"),
+("Azul","Golpe Máximo","Ao usar e acertar, pode escolher não receber imediatamente Fatigado; enquanto acertar golpes, retarda a condição +1 turno. Ao errar, fica Fatigado por 2d rodadas retardadas. (Arco de Incidente)"),
+("Vermelha","Sacrifício Total","Antes de receber a condição, teste Vontade + Resistência contra DT de turnos x20; sucesso evita a condição e dá +40 por 7 níveis no próximo ataque. (Arco de Desastre)")],
+"Egocêntrico": [
+("Branca","Fluxo Constante","Em vez de 15+, precisa somente de 13+; se tirar 16+ na segunda rolagem, distribui 15 pontos extras (duração da batalha). (Arco Curto)"),
+("Branca","Foco Letal","Gasta ação tática deste e do próximo turno; ao acertar na próxima ação/reação, distribui 15 pontos extras (duração da batalha). (Arco Curto)"),
+("Cinza","Punho de Ferro","Para quebrar aço demanda 2 golpes e consome 2 dados a mais de durabilidade; contra armado, escolhe MA, Força ou Elemento. Se superar o MA inimigo, ganha 1d+. (Arco Curto)"),
+("Cinza","Sobressair","Além do efeito original, poderá rolar com Força a curta distância e o golpe não terá penalidade. (Arco Curto)"),
+("Verde","Combate Fechado","Ao ativar, role com +1d e não leve a penalidade se errar. (Arco Grande)"),
+("Azul","Sucesso Proclamado","Ao rerrolar o dado, rerole com +3 dados. (Arco de Incidente)"),
+("Azul","Redirecionamento Elemental","Role o teste e, se passar, ganhe 2d+ por 3 turnos. (Arco de Incidente)"),
+("Vermelha","Liberação Corporal","A transformação dura 5 turnos e pode ser usada até duas vezes; ao ativar modo, ganha bônus de 30 pontos nos atributos. (Arco de Desastre)"),
+("Vermelha","A Arma mais Forte","Contra oponentes armados, ganha +2 dados. Se seu maior atributo entre Força, M.A. e Vontade for menor que o M.A. inimigo, ganha +75 nesse atributo. (Arco de Desastre)"),
+("Vermelha","O Melhor","Considere ganhos de atributo da Virtude como naturais. (Arco de Desastre)")],
+"Pacifista": [
+("Branca","Pés de Pena","Ganha +2 dados em Esquiva e, a cada 4 dados de Deslocamento, ganha 1 dado a mais de Deslocamento. (Arco Curto)"),
+("Branca","Foco Letal","Diferente do efeito original, ganha +15 de Dano e Inteligência em contra-ataques para cada contra-ataque no mesmo alvo. (Arco Curto)"),
+("Cinza","Punho de Ferro","Diferente do original, faça teste de Velocidade contra golpes de armas de fogo; se tirar metade do resultado, ignore o restante do dano. (Arco Curto)"),
+("Cinza","Golpe Baixo","Ao acertar este golpe, o alvo perde metade da Resistência em Vida enquanto estiver Fadigado. (Arco Curto)"),
+("Verde","Movimentação de Disparo","Além do efeito original, ganha +10 em Esquiva; média distância +20 e longa distância +30; bônus dobra a cada 5 níveis. (Arco Grande)"),
+("Verde","Contra-Ataque Fulminante","Além do efeito original, role o teste com vantagem e crítico 1 menor. (Arco Grande)"),
+("Azul","Resiliência Total","Ao estar sob alguma lesão, ganha +75 a cada 20 níveis em Velocidade. (Arco de Incidente)"),
+("Azul","Redirecionamento Elemental","Troque o teste para Velocidade e, se passar, devolve ao inimigo a parte não defendida como dano neutro. (Arco de Incidente)"),
+("Vermelha","Leitura de Campo","Aumenta para 3 turnos; durante esses turnos, dobre sua Velocidade. (Arco de Desastre)"),
+("Vermelha","Sacrifício Total","A Liberação de Energia se torna 3,5x, porém você recebe 1/4 do dano causado. (Arco de Desastre)")],
+"Coletivista": [
+("Branca","Foco Letal","Passe o bônus para um aliado; caso ele tire 15+, ganha o bônus duas vezes. (Arco Curto)"),
+("Branca","Visão Intermitente","Passe o bônus para aliados; se esse bônus for a razão do acerto, ganha +20 de Vontade para cada 5 níveis. (Arco Curto)"),
+("Cinza","Golpe Baixo","Caso acerte no próximo ataque em conjunto, aplica os debuffs do Golpe Baixo. (Arco Curto)"),
+("Cinza","Sobressair","Caso seja alvo de ataque e um aliado tente te proteger, ele rola com vantagem. (Arco Curto)"),
+("Verde","Contra-Ataque Fulminante","Ao fazer Contra-Ataque em Conjunto, recebe +20 em Acerto por pessoa no golpe. (Arco Grande)"),
+("Verde","Contenção Muscular","Ao usar como Ação em Conjunto, o alvo fica preso até 3 turnos em vez de 2. (Arco Grande)"),
+("Azul","Sucesso Proclamado","Em Ação em Conjunto, participantes podem rerolar o dado uma vez. (Arco de Incidente)"),
+("Azul","Redirecionamento Elemental","Pode redirecionar dano que iria a um aliado, dividindo-o entre quem participar. (Arco de Incidente)"),
+("Vermelha","Leitura de Campo","Aliados recebem 1 dado a mais e crítico diminui em 1. (Arco de Desastre)"),
+("Vermelha","Muralha","Role 1d6; em número par, habilidades não terão efeitos nos aliados e o dano divide igualmente entre participantes de ação em conjunto. (Arco de Desastre)")],
+"Impulsividade": [
+("Branca","Pés de Pena","Além do efeito original, concede +20 de Velocidade para cada 5 níveis. (Arco Curto)"),
+("Branca","Fluxo Constante","Além do efeito original, se movimentar antes do segundo dado faz rolar com vantagem. (Arco Curto)"),
+("Cinza","Golpe Destrutivo","Se tiver se movimentado antes de atacar, ganha +35 de Velocidade até o próximo turno. (Arco Curto)"),
+("Cinza","Sobressair","Se passar, realiza golpe não nomeado sem penalidade e aumenta Velocidade em 50 para cada 12 níveis. (Arco Curto)"),
+("Verde","Movimentação de Disparo","Se movimentar antes de atacar concede +25 de Velocidade a cada 6 níveis e ignora 1/4 da diminuição de Acerto da Virtude. (Arco Grande)"),
+("Verde","Combate Fechado","Pode realizar avanço imediato e recebe +50 de Velocidade até o próximo turno (intervalo 3 rodadas). (Arco Grande)"),
+("Azul","Golpe Máximo","Se movimentar antes do ataque e acertar, pode realizar segundo ataque com dobro de dano e metade do Acerto. (Arco de Incidente)"),
+("Azul","Sucesso Proclamado","Se a nova rolagem for 13+, ganha +25 de Velocidade. (Arco de Incidente)"),
+("Vermelha","Speedblitz","Pode rolar Teste de Deslocamento; o ataque recebe o resultado como bônus de dano. (Arco de Desastre)"),
+("Vermelha","Sacrifício Total","Além do efeito original, recebe 3,5x de bônus; se acertar, ganha metade da Velocidade atual em Velocidade. (Arco de Desastre)")],
+"Colosso": [
+("Não especificada","Pele de Pedra","Caso fique com Sangramento, adicione o dano de Sangramento em sua Defesa (uma vez a cada 4 rodadas)."),
+("Não especificada","Bloqueio Habilidoso","Adicione seu nível em sua Defesa."),
+("Não especificada","Estabilidade","Pode diminuir o grau de uma condição que esteja te afligindo; se conseguir, ganha +10 de Defesa. Apenas diminui, não remove a condição."),
+("Não especificada","Pressão de Nível","A cada 2 usos dessa habilidade, some seu nível em Defesa."),
+("Não especificada","Parede de Experiência","Ao realizar esta habilidade, role 1d4; caso tire 1, some metade do resultado à Defesa."),
+("Não especificada","Goleiro Póstumo","Se o golpe direcionado a você acertar, pode somar o dano dele à sua Defesa (uma vez a cada 5 rodadas)."),
+("Não especificada","Detonação Final","Neste golpe, some sua Defesa natural."),
+("Não especificada","Mãos Ásperas","O dano devolvido ignora Defesa Física natural."),
+("Não especificada","Sacrifício Total","Se for acertado enquanto Fadigado, dê sua Defesa de dano a quem te atacou."),
+("Não especificada","Muralha","Ganhe o valor do dado x100 em Defesa (cooldown de 5 rodadas).")],
+"Persistente": [
+("Não especificada","Fluxo Constante","Caso tire 2 fracassos seguidos, aumente o limite de acúmulos em +1 (o aumento por este método é de 3 acúmulos)."),
+("Não especificada","Foco Letal","Se gastar a ação, os bônus dos acúmulos sobem de +15 para +20 neste golpe."),
+("Não especificada","Sucesso Vigente","Se tirar 5 ou 4 como neutros, ganhe 2 acúmulos."),
+("Não especificada","Estabilidade","Caso esteja com Fraqueza, cada turno com Fraqueza concede 1 acúmulo."),
+("Não especificada","Contra-Ataque Fulminante","Se no contra-ataque gastar acúmulos, eles valerão 25 em vez de 15."),
+("Não especificada","Fim da Fraqueza","Se estiver com Sangramento ou Fraqueza, o limite de acúmulos aumenta em 2."),
+("Não especificada","Sucesso Proclamado","Considere os dados negativos em rerrolagens para ganhar acúmulos."),
+("Não especificada","Resiliência Total","Ao tirar fracasso, poderá desconsiderar os valores negativos (intervalo de 2 rodadas)."),
+("Não especificada","Sacrifício Total","Ao usar Liberação de Energia, os valores dos acúmulos serão 3x."),
+("Não especificada","Liberação Corporal","A quantidade de acúmulos será aumentada em 1 a cada 35 de Vontade.")],
+"Redentor": [
+("Não especificada","Bloqueio Habilidoso","Cure seu nível de Vida Temporária que deu a um aliado."),
+("Não especificada","Ferida Arisca","Se seu aliado fizer um oponente sangrar, adicione +1d20 no dano de Sangramento."),
+("Não especificada","Pressão de Nível","Adicione seu nível x10 ao limite das barras de Vida Temporária aliadas geradas por você."),
+("Não especificada","Acerto ao Indefeso","Se o oponente chegar à metade da Vida, teste Vontade contra Intelecto dele; se passar, fica com Sono até ser acertado por dois golpes +15."),
+("Não especificada","Movimentação de Disparo","Se aliado levar dano diretamente na Vida, role 1d4; com 1 ou 4 recebe 1/4 da Vida Temporária que você aplica."),
+("Não especificada","Parede de Experiência","A Vida Temporária que você aplica leva metade do dano."),
+("Não especificada","Mãos Ásperas","Ao gastar ação tática, recupere 1/4 da Vida Temporária que deu a um aliado."),
+("Não especificada","Sacrifício Total","A Vida Temporária passa a ter o dobro do valor original."),
+("Não especificada","Liberação Corporal","Faça com que um aliado possa entrar em um modo sem custo; perca seus dois próximos turnos.")],
+"Cativante": [
+("Não especificada","Bloqueio Habilidoso","Cure seu nível de Vida Temporária que deu a um aliado."),
+("Não especificada","Fluxo Constante","Se acertar dois +15 seguidos, seus aliados rolam com vantagem por 2 rodadas."),
+("Não especificada","Golpe Baixo","Em vez de dar o debuff, dê aos aliados +3 níveis de Motivação."),
+("Não especificada","Acerto ao Indefeso","Dê Confusão por 2 rodadas se seu oponente tirar -5 no dado."),
+("Não especificada","Contra-Ataque Fulminante","Seus aliados passam a rolar contra ataques com vantagem."),
+("Não especificada","Fim da Fraqueza","Remova Fraqueza de um aliado; ele ganha 2 níveis de Motivação."),
+("Não especificada","Resiliência Total","Sempre que levar dano, conceda 5 níveis de Motivação a um aliado."),
+("Não especificada","Golpe de uma Semana","Em vez do efeito original, para cada turno carregando conceda 2 níveis de Motivação."),
+("Não especificada","Soco Hipotético","Ao acertar um golpe com Soco Hipotético, o oponente fica Confuso por 3 rodadas."),
+("Não especificada","Leitura de Campo","Sempre que um aliado se movimentar tendo Leitura de Campo ativa, também ganha 2 níveis de Motivação.")]
+}
+
+# Catálogo geral de Faixas do Estilo de Luta (páginas 27 a 31 do livro).
+# Formato por técnica: (nome, descrição, requisito opcional).
+FAIXAS_GERAIS_CATALOGO = {
+"Faixa Branca": {"slots": 5, "requisito": "Ter seu próprio Estilo de Luta; a cada 2 níveis pode pegar uma habilidade nova.", "habilidades": [
+("Aumento de Força Simples", "+20 em Força.", ""), ("Aumento de Resistência Simples", "+20 em Resistência.", ""), ("Aumento de Velocidade Simples", "+20 em Velocidade.", ""), ("Aumento de Acerto Simples", "+20 em Acerto Corpo-a-Corpo.", ""),
+("Crítico Vital", "Em caso de crítico, o resultado recebe +10 para cada 5 níveis antes de multiplicar.", ""), ("Fluxo Constante", "Caso tire 2 dados de 15+, o segundo dado terá seu nível no resultado de dano.", ""), ("Pés de Pena", "Rola um dado a mais para testes de Movimento e Esquiva.", ""), ("Pele de Pedra", "Caso seja alvo de ataque cortante e o atacante tire 15 ou menos no dado, você não fica com Sangramento Grau 1.", ""), ("Foco Letal", "Caso gaste sua ação padrão para se concentrar, seu próximo ataque Dado Neutro será considerado Sucesso.", ""), ("Visão Termitente", "Gasta 1 ação padrão para, nas 2 próximas ações, ter +Acerto equivalente ao seu nível.", ""), ("Bloqueio Habilidoso", "Some seu nível em testes de bloqueio.", ""), ("Socos Velozes", "Adicione 1d2 em golpes Multi-Hit a mais por d20.", ""), ("Força de Pegada", "Arremesso tem 2d6 a mais de dano e Acerto para cada 40 de Força.", ""), ("Ferida a Risca", "Adicione 1d12 a mais de Sangramento em danos que causem este status.", "") ]},
+"Faixa Cinza": {"slots": 5, "requisito": "A cada 3 níveis, ganhe uma habilidade nova.", "habilidades": [
+("Aumento de Força Básico", "Ganha +30 em Força.", "Aumento de Força Simples"), ("Aumento de Resistência Básico", "Ganha +30 em Resistência.", "Aumento de Resistência Simples"), ("Aumento de Velocidade Básico", "Ganha +30 em Velocidade.", "Aumento de Velocidade Simples"), ("Aumento de Acerto Básico", "Ganha +30 em Acerto Corpo-a-Corpo.", "Aumento de Acerto Simples"),
+("Sucesso Vigente", "Se em um golpe tirar 15+, no próximo os resultados 5 e 4 serão considerados neutros.", ""), ("Resiliência de Sangue", "O Sangramento causado por Crítico durará somente 2 rodadas.", ""), ("Punho de Ferro", "Quebra metal com as mãos após 5 golpes; aumenta o dano de durabilidade de Arsenais em mais um dado.", ""), ("Golpe Destrutivo", "Ao tirar 15+ num dado, em vez de +1,5x, ganha +1,7x de aumento.", ""), ("Golpe Baixo", "Ao ceder 1 turno, se acertar ataque no próximo turno, o alvo fica com debuff de Lesão por 2 turnos.", ""), ("Sobressair", "Se for alvo de ataque, teste Velocidade contra o ataque; se passar, acerta golpe não nomeado com metade do Dano.", ""), ("Batalha Corpo a Corpo", "Some metade de sua Força em Acerto.", ""), ("Estabilidade", "Caso esteja com Fraqueza 1, 15+ no dado te tira da condição.", ""), ("Pressão de Nível", "Diminua seu nível do dano do próximo golpe inimigo (cooldown 2 turnos).", ""), ("Detonação Potente", "Seu nível x10 é somado em seu Dano uma vez por batalha.", ""), ("Acerto ao Indefeso", "Ao acertar oponente com Sangramento ou Fraqueza, +20 de Dano a cada 10 níveis.", ""), ("Pancadão", "Ao usar objeto como arma, ganha +25 de Acerto e Dano; se grande +50, se gigante +100.", "") ]},
+"Faixa Verde": {"slots": 7, "requisito": "A cada 5 níveis, ganhe uma habilidade nova.", "habilidades": [
+("Aumento de Força Intermediário", "Ganha +45 em Força.", ""), ("Aumento de Resistência Intermediário", "Ganha +45 em Resistência.", ""), ("Aumento de Velocidade Intermediário", "Ganha +45 em Velocidade.", ""), ("Aumento de Acerto Intermediário", "Ganha +45 em Acerto Corpo-a-Corpo.", ""), ("Crítico Mortal", "Crítico se torna 2,2x e critica com 19, mas não arranca membro se não for 20 no dado.", "Crítico Vital"), ("Movimentação de Disparo", "+2d8 para Locomoção e ganha Nível x2 em Esquiva.", "Pés de Pena"), ("Corpo Fechado", "Imunidade a Sangramento Grau 1 e +50 na Ação de Bloqueio.", ""), ("Contra-Ataque Fulminante", "+40 a cada 10 níveis no Contra-Ataque (não vai para o dano).", ""), ("Contenção Muscular", "Teste de Força contra o oponente; se passar, alvo perde 1 turno, máximo 2 turnos preso, podendo testar para sair antes.", ""), ("Combate Fechado", "Pode dar +1,5x de Dano, porém no próximo turno leva dobro de dano a mais, mesmo se errar.", ""), ("Mestre em Combate", "Some Força em Acerto.", "Batalha Corpo a Corpo"), ("Parede de Experiência", "Uma vez a cada 3 rodadas pode defender com bônus de nível x10.", ""), ("Goleiro Póstumo", "Golpes a longa distância contra você diminuem seu dano por seu nível x5.", ""), ("Mestre Estrangulador", "O dano de sufocamento começa a contar imediatamente ao acertar o golpe.", ""), ("Fim da Fraqueza", "Ganhe 10 de dano a cada 35 de Força contra oponentes com Sangramento ou Fraqueza.", "Acerto ao Indefeso") ]},
+"Faixa Azul": {"slots": 7, "requisito": "A cada 7 níveis, pegue uma habilidade nova.", "habilidades": [
+("Aumento de Força Avançado", "Ganha +60 em Força.", ""), ("Aumento de Resistência Avançado", "Ganha +60 em Resistência.", ""), ("Aumento de Velocidade Avançado", "Ganha +60 em Velocidade.", ""), ("Aumento de Acerto Avançado", "Ganha +60 em Acerto Corpo-a-Corpo.", ""), ("Sucesso Proclamado", "Se tirar de 5 a 2, poderá rerolar o dado; não pode ser usado 2 vezes em sequência.", "Sucesso Vigente"), ("Resiliência Total", "Torna-se imune a estados de Lesão.", "Resiliência de Sangue"), ("Golpe Titânico", "Quebra metal com as mãos (consome +50 de Durabilidade de Arsenais) e adiciona metade da defesa geral do alvo no Dano.", "Punho de Ferro"), ("Golpe Máximo", "Ao tirar 15+ num dado, ganha +1,7x de aumento; pode sacrificar um turno para próximo ataque ter bônus de Liberação de Energia.", "Golpe Destrutivo"), ("Golpe Certeiro", "Role 1d8; tirando de 2 a 7, seu Acerto ganha bônus de 50%.", ""), ("Redirecionamento Elemental", "Ao reagir a ataque Elemental, teste Resistência; se resistir a pelo menos 60% do Dano, anula o restante.", ""), ("Velocidade Mestra", "Ganha 1d nível x2 em Velocidade no começo da batalha.", ""), ("Golpe de uma Semana", "Escolha um golpe e carregue por 1d6 turnos; ganha +25 de Acerto e Dano por turno.", ""), ("Detonação Final", "Adicione seu nível x10 em seus golpes a cada 3 turnos.", "Detonação Potente"), ("Soco Milha", "Para cada d20 em golpes Multi-Hit, ganha 1d12 a mais.", "Socos Velozes"), ("Mãos Ásperas", "Devolva 2d20 de dano para cada 45 de Defesa + Força que possuir em quem te acertar golpe corpo a corpo.", "") ]},
+"Faixa Vermelha": {"slots": 12, "requisito": "A cada 12 níveis, pegue uma habilidade nova.", "habilidades": [
+("Aumento de Força Especialista", "Ganha +80 em Força.", ""), ("Aumento de Resistência Especialista", "Ganha +80 em Resistência.", ""), ("Aumento de Velocidade Especialista", "Ganha +80 em Velocidade.", ""), ("Aumento de Acerto Especialista", "Ganha +80 em Acerto Corpo-a-Corpo.", ""), ("Soco Hipotético", "O alvo faz teste de Inteligência contra seu Acerto; se não tirar pelo menos metade, não poderá realizar reação contra seu ataque.", ""), ("Leitura de Campo", "Gasta ação tática; quando o oponente se movimentar, ganha +75 de Acerto nos próximos 2 turnos.", ""), ("Sacrifício Total", "Pode usar Liberação de Energia com 3x de bônus, mas fica 2 turnos Fadigado.", ""), ("SpeedBlitz", "Gasta Ação Padrão e soma Velocidade no Acerto e Dano do próximo golpe.", ""), ("Liberação Corporal", "Para entrar em modo, não terá custo, mas transformação dura somente 3 turnos; uma vez por batalha.", ""), ("Muralha", "Ao ser alvo de ataque ou habilidade, role 1d4; em números pares, a habilidade não afeta e nega 50% do dano.", "") ]},
+"Faixa Preta": {"slots": 15, "requisito": "A cada 25 níveis, pegue uma habilidade nova.", "habilidades": [
+("Aumento de Força Mestre", "Ganha +100 em Força.", ""), ("Aumento de Resistência Mestre", "Ganha +100 em Resistência.", ""), ("Aumento de Velocidade Mestre", "Ganha +100 em Velocidade.", ""), ("Aumento de Acerto Mestre", "Ganha +100 em Acerto Corpo-a-Corpo.", ""), ("Crítico Final", "+3x no Crítico e critica com 18, porém não arranca membro se não for 20 no dado.", "Crítico Mortal"), ("Contra-Ataque Absoluto", "+50 no Contra-Ataque; role 1d6 e, com 2 a 5, em vez de 1,5x ganha 2x.", "Contra-Ataque Fulminante"), ("Skywalker", "+4d8 para Locomoção, ganha capacidade de voar e +10 turnos de voo adicionais.", "Movimentação de Disparo"), ("Combate Mortal", "Pode dar +2,5x de Dano, porém nos 2 próximos turnos leva 1,5x de dano a mais, mesmo se errar.", "Combate Fechado"), ("Sucesso Definido", "Se tirar de 5 a 2, poderá rerolar o dado, podendo ser usado 3 vezes em sequência; pode rolar Cara ou Coroa para rerolar caso tire Cara.", "Sucesso Proclamado"), ("Golpe Soberano", "Pode quebrar metal com as mãos; consome +50 de Durabilidade de Arsenais e armas até grau 1 aguentam no máximo 5 hits; golpes adicionam toda a defesa geral do alvo no Dano.", "Golpe Titânico"), ("Golpe Irrestrito", "Liberações de Energia não deixam Fatigado se, em 1d8, tirar de 2 a 7.", "Golpe Máximo"), ("Fortaleza Total", "Ao ser alvo de ataque ou habilidade, role 1d8; com 2 a 7, a habilidade não afeta e nega 50% do dano.", "Muralha") ]}
+}
+
 TRILHAS_HAKI = {"armamento": "Armamento", "visao": "Visão", "rei": "Rei"}
 
 def criar_virtudes_padrao():
     return {
         nome: {"descricao": dados["descricao"], "efeito": dados["efeito"],
-               "habilidades": [], "habilidades_catalogo": [], "haki": {trilha: [] for trilha in TRILHAS_HAKI}}
+               "habilidades": [], "habilidades_catalogo": [], "faixas": [], "haki": {trilha: [] for trilha in TRILHAS_HAKI}}
         for nome, dados in TEXTOS_VIRTUDES.items()
     }
 
@@ -390,6 +573,7 @@ def carregar_ficha(upload):
             "efeito": padrao["efeito"],
             "habilidades": carregada.get("habilidades", []).copy(),
             "habilidades_catalogo": carregada.get("habilidades_catalogo", []).copy(),
+            "faixas": carregada.get("faixas", []).copy(),
             "haki": haki_final,
         }
 
@@ -400,6 +584,11 @@ def carregar_ficha(upload):
             del st.session_state[chave_widget]
 
     st.session_state["virtudes"] = virtudes_final
+    faixas_salvas = data.get("faixas_gerais", {})
+    st.session_state["faixas_gerais"] = {
+        nome: list(faixas_salvas.get(nome, [])) if isinstance(faixas_salvas, dict) else []
+        for nome in FAIXAS_GERAIS_CATALOGO
+    }
     virtude_salva = data.get("virtude_selecionada", "Ardiloso")
     virtude_salva = ALIASES_VIRTUDES.get(virtude_salva, virtude_salva)
     st.session_state["virtude_selecionada"] = (
@@ -465,10 +654,13 @@ else:
         if _nome_novo in _virtudes_atualizadas:
             _virtudes_atualizadas[_nome_novo]["habilidades"] = _dados.get("habilidades", []).copy()
             _virtudes_atualizadas[_nome_novo]["habilidades_catalogo"] = _dados.get("habilidades_catalogo", []).copy()
+            _virtudes_atualizadas[_nome_novo]["faixas"] = _dados.get("faixas", []).copy()
             _haki_salvo = _dados.get("haki", {})
             for _trilha in TRILHAS_HAKI:
                 _virtudes_atualizadas[_nome_novo]["haki"][_trilha] = list(_haki_salvo.get(_trilha, []))
     st.session_state["virtudes"] = _virtudes_atualizadas
+
+st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS_CATALOGO})
 
 if "virtude_selecionada" not in st.session_state:
     st.session_state["virtude_selecionada"] = "Ardiloso"
@@ -834,8 +1026,8 @@ with colC:
 st.markdown("---")
 st.header("Habilidades do Personagem")
 
-tab_passivas, tab_habilidades, tab_ataques, tab_modos, tab_virtude = st.tabs(
-    ["Passivas", "Habilidades", "Ataques", "Modos", "Virtude"]
+tab_passivas, tab_habilidades, tab_ataques, tab_modos, tab_virtude, tab_faixas = st.tabs(
+    ["Passivas", "Habilidades", "Ataques", "Modos", "Virtude", "Faixas"]
 )
 
 # ===============================
@@ -1235,38 +1427,109 @@ with tab_virtude:
                             st.rerun()
         st.caption(f"{len(habilidades_catalogo_escolhidas)} de {len(catalogo_virtude)} habilidades normais adicionadas.")
 
-    # Habilidades personalizadas antigas continuam disponíveis e não são apagadas.
+    # Faixas específicas da Virtude selecionada.
     st.divider()
-    with st.expander("Habilidades personalizadas antigas / adicionar manualmente"):
-        st.text_input("Nome da Habilidade", key="nova_virtude_hab_nome")
-        st.text_area("Descrição", key="nova_virtude_hab_desc", height=100)
-        if st.button("Adicionar Habilidade", key="btn_add_virtude_hab"):
-            nome = st.session_state.get("nova_virtude_hab_nome", "").strip()
-            if nome:
-                dados_virtude.setdefault("habilidades", []).append({
-                    "nome": nome,
-                    "descricao": st.session_state.get("nova_virtude_hab_desc", "")
-                })
-                st.session_state["nova_virtude_hab_nome"] = ""
-                st.session_state["nova_virtude_hab_desc"] = ""
+    st.markdown("#### Faixas da Virtude")
+    catalogo_faixas_virtude = FAIXAS_VIRTUDE_CATALOGO.get(virtude_atual, [])
+    faixas_escolhidas = dados_virtude.setdefault("faixas", [])
+    ids_faixa_virtude = [f"faixa_virtude_{i}" for i in range(1, len(catalogo_faixas_virtude) + 1)]
+    faixas_escolhidas[:] = [hid for hid in faixas_escolhidas if hid in ids_faixa_virtude]
+    if not catalogo_faixas_virtude:
+        st.info("Não há habilidades de Faixa específicas cadastradas para esta Virtude.")
+    else:
+        disponiveis_faixa = [hid for hid in ids_faixa_virtude if hid not in faixas_escolhidas]
+        def rotulo_faixa_virtude(habilidade_id):
+            numero = int(habilidade_id.rsplit("_", 1)[1])
+            faixa, nome, _ = catalogo_faixas_virtude[numero - 1]
+            return f"{nome} — {faixa}"
+        if disponiveis_faixa:
+            escolha_faixa_virtude = st.selectbox(
+                "Adicionar habilidade de Faixa da Virtude",
+                options=disponiveis_faixa,
+                index=None,
+                placeholder="Selecione uma habilidade...",
+                format_func=rotulo_faixa_virtude,
+                key=f"catalogo_faixa_virtude_{virtude_atual}"
+            )
+            if st.button("➕ Adicionar habilidade de Faixa", key=f"add_faixa_virtude_{virtude_atual}", disabled=escolha_faixa_virtude is None):
+                if escolha_faixa_virtude and escolha_faixa_virtude not in faixas_escolhidas:
+                    faixas_escolhidas.append(escolha_faixa_virtude)
                 st.rerun()
+        else:
+            st.success("Todas as habilidades de Faixa desta Virtude já foram adicionadas.")
+        st.markdown("**Habilidades de Faixa escolhidas**")
+        if not faixas_escolhidas:
+            st.caption("Nenhuma habilidade de Faixa adicionada ainda.")
+        for habilidade_id in list(faixas_escolhidas):
+            numero = int(habilidade_id.rsplit("_", 1)[1])
+            faixa, nome, descricao = catalogo_faixas_virtude[numero - 1]
+            with st.container(border=True):
+                col_txt, col_del = st.columns([8, 1])
+                with col_txt:
+                    st.markdown(f"**{nome}** · {faixa}")
+                    st.write(descricao)
+                with col_del:
+                    st.write("")
+                    if st.button("🗑️", key=f"remove_faixa_virtude_{virtude_atual}_{numero}", help="Remover habilidade"):
+                        faixas_escolhidas.remove(habilidade_id)
+                        st.rerun()
+        st.caption(f"{len(faixas_escolhidas)} de {len(catalogo_faixas_virtude)} habilidades de Faixa adicionadas.")
 
-    for i, habilidade in enumerate(dados_virtude.setdefault("habilidades", [])):
-        with st.expander(habilidade.get("nome", "Habilidade personalizada")):
-            k_nome = f"edit_virtude_{virtude_atual}_{i}_nome"
-            k_desc = f"edit_virtude_{virtude_atual}_{i}_desc"
-            st.text_input("Nome", value=habilidade.get("nome", ""), key=k_nome)
-            st.text_area("Descrição", value=habilidade.get("descricao", ""), key=k_desc)
-            c1, c2 = st.columns(2)
-            with c1:
-                if st.button("💾 Salvar", key=f"save_virtude_{virtude_atual}_{i}"):
-                    habilidade["nome"] = st.session_state[k_nome]
-                    habilidade["descricao"] = st.session_state[k_desc]
+
+# ===============================
+# FAIXAS GERAIS (ESTILO DE LUTA)
+# ===============================
+with tab_faixas:
+    st.subheader("Faixas — Estilo de Luta")
+    st.caption("Catálogo geral de técnicas de Faixa do Livro de Regras 1.4.0. As habilidades específicas de cada Virtude ficam na aba Virtude.")
+    faixas_personagem = st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS_CATALOGO})
+    faixa_atual = st.selectbox("Faixa", options=list(FAIXAS_GERAIS_CATALOGO.keys()), key="faixa_geral_selecionada")
+    dados_faixa = FAIXAS_GERAIS_CATALOGO[faixa_atual]
+    st.info(f"**{faixa_atual}** · {dados_faixa['slots']} slots\n\n**Requisito:** {dados_faixa['requisito']}")
+    escolhidas_gerais = faixas_personagem.setdefault(faixa_atual, [])
+    catalogo_geral = dados_faixa["habilidades"]
+    ids_gerais = [f"geral_{i}" for i in range(1, len(catalogo_geral) + 1)]
+    escolhidas_gerais[:] = [hid for hid in escolhidas_gerais if hid in ids_gerais]
+    disponiveis_gerais = [hid for hid in ids_gerais if hid not in escolhidas_gerais]
+    def rotulo_faixa_geral(habilidade_id):
+        numero = int(habilidade_id.rsplit("_", 1)[1])
+        return catalogo_geral[numero - 1][0]
+    if len(escolhidas_gerais) >= dados_faixa["slots"]:
+        st.warning(f"Limite de {dados_faixa['slots']} slots atingido nesta Faixa.")
+    elif disponiveis_gerais:
+        escolha_geral = st.selectbox(
+            "Adicionar técnica",
+            options=disponiveis_gerais,
+            index=None,
+            placeholder="Selecione uma técnica disponível...",
+            format_func=rotulo_faixa_geral,
+            key=f"catalogo_faixa_geral_{faixa_atual}"
+        )
+        if st.button("➕ Adicionar técnica", key=f"add_faixa_geral_{faixa_atual}", disabled=escolha_geral is None):
+            if escolha_geral and escolha_geral not in escolhidas_gerais:
+                escolhidas_gerais.append(escolha_geral)
+            st.rerun()
+    else:
+        st.success("Todas as técnicas desta Faixa já foram adicionadas.")
+    st.markdown("**Técnicas escolhidas**")
+    if not escolhidas_gerais:
+        st.caption("Nenhuma técnica adicionada nesta Faixa.")
+    for habilidade_id in list(escolhidas_gerais):
+        numero = int(habilidade_id.rsplit("_", 1)[1])
+        nome, descricao, requisito = catalogo_geral[numero - 1]
+        with st.container(border=True):
+            col_txt, col_del = st.columns([8, 1])
+            with col_txt:
+                st.markdown(f"**{nome}**")
+                st.write(descricao)
+                if requisito:
+                    st.caption(f"Requisito: {requisito}")
+            with col_del:
+                st.write("")
+                if st.button("🗑️", key=f"remove_faixa_geral_{faixa_atual}_{numero}", help="Remover técnica"):
+                    escolhidas_gerais.remove(habilidade_id)
                     st.rerun()
-            with c2:
-                if st.button("🗑 Remover", key=f"del_virtude_{virtude_atual}_{i}"):
-                    dados_virtude["habilidades"].pop(i)
-                    st.rerun()
+    st.caption(f"{len(escolhidas_gerais)} de {dados_faixa['slots']} slots ocupados nesta Faixa (catálogo: {len(catalogo_geral)} técnicas).")
 
 
 GRAUS_ARSENAL = {
@@ -1582,6 +1845,7 @@ ficha_data = {
     "modos": st.session_state["modos"],
     "virtude_selecionada": st.session_state["virtude_selecionada"],
     "virtudes": st.session_state["virtudes"],
+    "faixas_gerais": st.session_state.get("faixas_gerais", {}),
 
     "arsenal": st.session_state["arsenal"]
 }
