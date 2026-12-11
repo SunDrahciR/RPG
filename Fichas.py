@@ -618,6 +618,24 @@ HABILIDADES_ARMAS_CATALOGO = [
     ("Franco Atirador", "Pode gastar a Ação Tática para ganhar +2x de Acerto; este Acerto específico não vai para o Dano.", "Arma de fogo"),
 ]
 
+# Proficiências disponíveis no Livro de Regras 1.4.0 (página 5).
+PROFICIENCIAS_CATALOGO = {
+    "Nenhuma": "Nenhuma proficiência selecionada.",
+    "Akuma no Mi": (
+        "• Receba gratuitamente as duas primeiras habilidades de Fruta.\n\n"
+        "• O custo em pontos para evoluir a Fruta é reduzido em 5."
+    ),
+    "Combate Corpo-a-Corpo": (
+        "• As Faixas Branca e Cinza começam liberadas.\n\n"
+        "• Receba gratuitamente 2 habilidades da Faixa Branca e 1 habilidade da Faixa Cinza."
+    ),
+    "Armas": (
+        "• Comece com 1 habilidade de Incremento e mais 1 habilidade de Arma à sua escolha.\n\n"
+        "• A durabilidade aumenta em 20 pontos por grau em qualquer arma empunhada.\n\n"
+        "• Role 1 dado a menos de durabilidade."
+    ),
+}
+
 # ===============================
 # FUNÇÕES DE SALVAR/CARREGAR
 # ===============================
@@ -643,6 +661,23 @@ def carregar_ficha(upload):
     ]:
         if campo in data:
             st.session_state[campo] = data[campo]
+
+    proficiencia_salva = st.session_state.get("proficiencias", "Nenhuma")
+    if isinstance(proficiencia_salva, list):
+        proficiencia_salva = proficiencia_salva[0] if proficiencia_salva else "Nenhuma"
+    if proficiencia_salva not in PROFICIENCIAS_CATALOGO:
+        # Compatibilidade com fichas antigas que guardavam texto livre.
+        texto_antigo = str(proficiencia_salva).lower()
+        if "arma" in texto_antigo or "atirador" in texto_antigo:
+            proficiencia_salva = "Armas"
+        elif "corpo" in texto_antigo or "marcial" in texto_antigo:
+            proficiencia_salva = "Combate Corpo-a-Corpo"
+        elif "akuma" in texto_antigo or "fruta" in texto_antigo:
+            proficiencia_salva = "Akuma no Mi"
+        else:
+            proficiencia_salva = "Nenhuma"
+    st.session_state["proficiencias"] = proficiencia_salva
+    st.session_state["nivel_personagem"] = max(1, int(data.get("nivel_personagem", 1) or 1))
 
     if "imagem" in data and data["imagem"]:
         st.session_state["imagem_personagem"] = BytesIO(data["imagem"].encode("latin1"))
@@ -833,8 +868,7 @@ st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS
 st.session_state.setdefault("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}})
 st.session_state.setdefault("nivel_personagem", 1)
 st.session_state.setdefault("habilidades_armas", [])
-st.session_state.setdefault("nivel_personagem", 1)
-st.session_state.setdefault("habilidades_armas", [])
+st.session_state.setdefault("proficiencias", "Nenhuma")
 st.session_state["fruta"].setdefault("habilidades", {})
 
 if "virtude_selecionada" not in st.session_state:
@@ -912,6 +946,21 @@ with colA:
             st.text_input("Título", key="titulo")
             st.text_input("Afiliação", key="afiliacao")
             st.text_input("Origem", key="origem")
+            st.number_input("Nível", min_value=1, step=1, key="nivel_personagem")
+
+    with st.container(border=True):
+        st.subheader("Proficiência")
+        opcoes_proficiencia = list(PROFICIENCIAS_CATALOGO.keys())
+        prof_atual = st.session_state.get("proficiencias", "Nenhuma")
+        if prof_atual not in opcoes_proficiencia:
+            prof_atual = "Nenhuma"
+        st.selectbox(
+            "Escolha sua proficiência",
+            options=opcoes_proficiencia,
+            index=opcoes_proficiencia.index(prof_atual),
+            key="proficiencias"
+        )
+        st.info(PROFICIENCIAS_CATALOGO[st.session_state["proficiencias"]])
 
 # ===============================
 # RAÇAS
@@ -1873,16 +1922,32 @@ with tab_habilidade_arma:
     st.subheader("Habilidades de Armas")
     st.caption("Conforme as páginas 22 e 23 do Livro de Regras 1.4.0. Estas habilidades só podem ser usadas com arsenais ofensivos.")
 
-    nivel = st.number_input("Nível do personagem", min_value=1, step=1, key="nivel_personagem")
-    limite_habilidades = nivel // 7
+    nivel = int(st.session_state.get("nivel_personagem", 1))
+    proficiencia_armas = st.session_state.get("proficiencias") == "Armas"
+    # A proficiência concede duas escolhas iniciais; depois, uma nova a cada 7 níveis.
+    limite_habilidades = (2 if proficiencia_armas else 0) + (nivel // 7)
     escolhidas = st.session_state.setdefault("habilidades_armas", [])
     ids_validos = [f"arma_{i}" for i in range(1, len(HABILIDADES_ARMAS_CATALOGO) + 1)]
     escolhidas[:] = [hid for hid in escolhidas if hid in ids_validos]
 
-    st.info(f"Pelo nível atual, você pode escolher **{limite_habilidades} habilidade(s)** de arma. Uma nova escolha é liberada a cada 7 níveis.")
+    regra_extra = " Inclui as 2 escolhas iniciais da proficiência em Armas." if proficiencia_armas else ""
+    st.info(f"Pelo nível atual, você pode escolher **{limite_habilidades} habilidade(s)** de arma. Uma nova escolha é liberada a cada 7 níveis.{regra_extra}")
+    if proficiencia_armas and len(escolhidas) < 2:
+        st.caption("A proficiência exige que a primeira escolha seja um Incremento e a segunda seja outra habilidade de Arma.")
     st.caption("As habilidades selecionadas são do personagem e podem ser usadas com qualquer Arsenal Ofensivo compatível com os requisitos de cada habilidade.")
 
+    grupo_incremento = {"Incremento de Força", "Incremento de Velocidade", "Incremento de Manuseio de Arsenal", "Incremento de Acerto"}
+    incremento_escolhido = any(
+        HABILIDADES_ARMAS_CATALOGO[int(hid.rsplit("_", 1)[1]) - 1][0] in grupo_incremento
+        for hid in escolhidas
+    )
     disponiveis = [hid for hid in ids_validos if hid not in escolhidas]
+    if proficiencia_armas and len(escolhidas) == 0:
+        # A primeira escolha gratuita da proficiência precisa ser um Incremento.
+        disponiveis = [hid for hid in disponiveis if HABILIDADES_ARMAS_CATALOGO[int(hid.rsplit("_", 1)[1]) - 1][0] in grupo_incremento]
+    elif proficiencia_armas and len(escolhidas) == 1 and incremento_escolhido:
+        # A segunda escolha gratuita precisa ser outra habilidade, não um segundo Incremento.
+        disponiveis = [hid for hid in disponiveis if HABILIDADES_ARMAS_CATALOGO[int(hid.rsplit("_", 1)[1]) - 1][0] not in grupo_incremento]
     if len(escolhidas) >= limite_habilidades:
         st.warning("Você atingiu o limite de habilidades de arma para o nível atual.")
     elif disponiveis:
@@ -1903,7 +1968,6 @@ with tab_habilidade_arma:
             if escolha_arma and escolha_arma not in escolhidas:
                 numero_escolha = int(escolha_arma.rsplit("_", 1)[1])
                 nome_escolha = HABILIDADES_ARMAS_CATALOGO[numero_escolha - 1][0]
-                grupo_incremento = {"Incremento de Força", "Incremento de Velocidade", "Incremento de Manuseio de Arsenal", "Incremento de Acerto"}
                 if nome_escolha in grupo_incremento and any(
                     HABILIDADES_ARMAS_CATALOGO[int(hid.rsplit("_", 1)[1]) - 1][0] in grupo_incremento for hid in escolhidas
                 ):
@@ -2138,13 +2202,6 @@ if st.session_state["arsenal"]:
 # PROFICIÊNCIAS, ESTILO
 # ===============================
 
-
-st.header("Proficiências")
-st.text_input(
-    "Proficiências",
-    key="proficiencias",
-    placeholder="Ex: Atirador, Corpo-a-Corpo, Armas Brancas..."
-)
 
 st.header("Estilo de Luta")
 st.text_area(
