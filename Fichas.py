@@ -1951,12 +1951,12 @@ with tab_fruta:
 
 
 GRAUS_ARSENAL = {
-    5: {"bonus": 5, "ma": 0, "durabilidade": 5, "dano_durabilidade": "1d4"},
-    4: {"bonus": 12, "ma": 10, "durabilidade": 20, "dano_durabilidade": "2d4"},
-    3: {"bonus": 25, "ma": 30, "durabilidade": 30, "dano_durabilidade": "2d6"},
+    5: {"bonus": 15, "ma": 0, "durabilidade": 5, "dano_durabilidade": "1d4"},
+    4: {"bonus": 25, "ma": 10, "durabilidade": 20, "dano_durabilidade": "2d4"},
+    3: {"bonus": 35, "ma": 30, "durabilidade": 30, "dano_durabilidade": "2d6"},
     2: {"bonus": 50, "ma": 50, "durabilidade": 75, "dano_durabilidade": "2d12"},
-    1: {"bonus": 75, "ma": 100, "durabilidade": 125, "dano_durabilidade": "3d12"},
-    "Especial": {"bonus": 100, "ma": 150, "durabilidade": 200, "dano_durabilidade": "3d20"},
+    1: {"bonus": 100, "ma": 100, "durabilidade": 125, "dano_durabilidade": "3d12"},
+    "Especial": {"bonus": 200, "ma": 150, "durabilidade": 200, "dano_durabilidade": "3d20"},
 }
 
 TIPOS_ARSENAL = ["Leve", "Pesada (Grande)", "Média", "Fogo", "Suporte"]
@@ -2044,20 +2044,38 @@ with tab_habilidade_arma:
     st.caption(f"{len(escolhidas)} de {limite_habilidades} escolhas utilizadas · {len(HABILIDADES_ARMAS_CATALOGO)} habilidades no catálogo.")
 
 
-def calcular_arsenal(grau, amaldicoada=False, tipo="Média", projetil=False):
-    dados = GRAUS_ARSENAL[grau]
-    bonus = dados["bonus"]
-    ma = dados["ma"]
-
-    # O Haki do Armamento atual é somado integralmente à durabilidade.
-    # Valores conforme a tabela de Haki do Livro 1.4.1 (p. 9).
+def calcular_bonus_haki_durabilidade():
+    # O bônus do Armamento (p. 9) é somado à Vontade do personagem.
     valores_haki_armamento = {
         "Nenhum": 0, "V1": 15, "V2": 30,
         "V3": 45, "V4": 60, "V5": 75
     }
     haki_atual = st.session_state.get("haki_armamento", "Nenhum")
     bonus_haki = valores_haki_armamento.get(haki_atual, 0)
-    durabilidade = dados["durabilidade"] + bonus_haki
+
+    # Sem Haki do Armamento, a Vontade não concede bônus de Durabilidade.
+    if haki_atual == "Nenhum" or bonus_haki == 0:
+        return 0
+
+    vontade = st.session_state.get(
+        "sub_vontade",
+        st.session_state.get("subatributos", {}).get("vontade", 0)
+    )
+    try:
+        vontade = int(vontade or 0)
+    except (TypeError, ValueError):
+        vontade = 0
+    return bonus_haki + vontade
+
+
+def calcular_arsenal(grau, amaldicoada=False, tipo="Média", projetil=False):
+    dados = GRAUS_ARSENAL[grau]
+    bonus = dados["bonus"]
+    ma = dados["ma"]
+
+    # Durabilidade recebe o valor do Haki do Armamento + Vontade.
+    bonus_haki_e_vontade = calcular_bonus_haki_durabilidade()
+    durabilidade = dados["durabilidade"] + bonus_haki_e_vontade
 
     if amaldicoada:
         # Regra do livro: apenas Grau 2 ou superior pode ser amaldiçoado.
@@ -2141,7 +2159,7 @@ with st.container(border=True):
         st.selectbox("Grau do Arsenal", [5, 4, 3, 2, 1, "Especial"], format_func=lambda g: f"Grau {g}", key="novo_arsenal_grau")
         st.checkbox("Arma amaldiçoada", key="novo_arsenal_amaldicoada", help="Somente Grau 2 ou superior: +50 de bônus, +50 de durabilidade e +25 de M.A. por grau.")
         st.checkbox("Arma de longa distância / dano de projétil (durabilidade pela metade)", key="novo_arsenal_projetil")
-        st.caption(f"Haki do Armamento ({st.session_state.get('haki_armamento', 'Nenhum')}) acrescenta +{ {'Nenhum': 0, 'V1': 15, 'V2': 30, 'V3': 45, 'V4': 60, 'V5': 75}.get(st.session_state.get('haki_armamento', 'Nenhum'), 0) } à durabilidade.")
+        st.caption(f"Haki do Armamento + Vontade acrescentam +{calcular_bonus_haki_durabilidade()} à durabilidade.")
         if st.session_state.get("novo_arsenal_tipo") == "Fogo":
             st.number_input("Munição atual", min_value=0, step=1, key="novo_arsenal_municao")
             st.caption("Armas de fogo dependem de munição e exigem Ação Tática para recarregar.")
@@ -2191,7 +2209,7 @@ if st.session_state["arsenal"]:
             st.selectbox("Grau", [5, 4, 3, 2, 1, "Especial"], key=prefixo + "grau")
             st.checkbox("Amaldiçoada", key=prefixo + "amaldicoada")
             st.checkbox("Longa distância / projétil", key=prefixo + "projetil")
-            st.caption(f"Haki do Armamento ({st.session_state.get('haki_armamento', 'Nenhum')}) acrescenta +{ {'Nenhum': 0, 'V1': 15, 'V2': 30, 'V3': 45, 'V4': 60, 'V5': 75}.get(st.session_state.get('haki_armamento', 'Nenhum'), 0) } à durabilidade.")
+            st.caption(f"Haki do Armamento + Vontade acrescentam +{calcular_bonus_haki_durabilidade()} à durabilidade.")
             if st.session_state[prefixo + "tipo"] == "Fogo":
                 st.number_input("Munição atual", min_value=0, step=1, key=prefixo + "municao")
             if st.session_state[prefixo + "grau"] == 1:
