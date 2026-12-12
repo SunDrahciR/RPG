@@ -803,6 +803,7 @@ def carregar_ficha(upload):
 
     if "arsenal" in data:
         st.session_state["arsenal"] = data["arsenal"].copy()
+    st.session_state["familiaridade_arma"] = data.get("familiaridade_arma", "Nenhuma")
     st.session_state["habilidades_armas"] = list(data.get("habilidades_armas", []))
 
     fruta_salva = data.get("fruta", {})
@@ -899,6 +900,7 @@ st.session_state.setdefault("faixas_gerais", {nome: [] for nome in FAIXAS_GERAIS
 st.session_state.setdefault("fruta", {"nome": "", "categoria": "Logia", "arvore": "Logia", "habilidades": {}})
 st.session_state.setdefault("nivel_personagem", 1)
 st.session_state.setdefault("habilidades_armas", [])
+st.session_state.setdefault("familiaridade_arma", "Nenhuma")
 st.session_state.setdefault("proficiencias", "Nenhuma")
 st.session_state["fruta"].setdefault("habilidades", {})
 
@@ -1949,14 +1951,16 @@ with tab_fruta:
 
 
 GRAUS_ARSENAL = {
-    4: {"bonus": 12, "ma": 10},
-    3: {"bonus": 25, "ma": 30},
-    2: {"bonus": 50, "ma": 50},
-    1: {"bonus": 75, "ma": 100},
-    "Especial": {"bonus": 100, "ma": 150},
+    5: {"bonus": 5, "ma": 0, "durabilidade": 5, "dano_durabilidade": "1d4"},
+    4: {"bonus": 12, "ma": 10, "durabilidade": 20, "dano_durabilidade": "2d4"},
+    3: {"bonus": 25, "ma": 30, "durabilidade": 30, "dano_durabilidade": "2d6"},
+    2: {"bonus": 50, "ma": 50, "durabilidade": 75, "dano_durabilidade": "2d12"},
+    1: {"bonus": 75, "ma": 100, "durabilidade": 125, "dano_durabilidade": "3d12"},
+    "Especial": {"bonus": 100, "ma": 150, "durabilidade": 200, "dano_durabilidade": "3d20"},
 }
 
-BONUS_AMALDICOADA = 1.5
+TIPOS_ARSENAL = ["Leve", "Pesada (Grande)", "Média", "Fogo", "Suporte"]
+TIPOS_FAMILIARIDADE = ["Nenhuma", "Leve", "Pesada (Grande)", "Média", "Fogo"]
 
 # ===============================
 # HABILIDADES DE ARMAS
@@ -2040,205 +2044,192 @@ with tab_habilidade_arma:
     st.caption(f"{len(escolhidas)} de {limite_habilidades} escolhas utilizadas · {len(HABILIDADES_ARMAS_CATALOGO)} habilidades no catálogo.")
 
 
-def calcular_arsenal(grau, amaldicoada):
-    bonus = GRAUS_ARSENAL[grau]["bonus"]
-    ma = GRAUS_ARSENAL[grau]["ma"]
+def calcular_arsenal(grau, amaldicoada=False, tipo="Média", projetil=False):
+    dados = GRAUS_ARSENAL[grau]
+    bonus = dados["bonus"]
+    ma = dados["ma"]
+
+    # O Haki do Armamento atual é somado integralmente à durabilidade.
+    # Valores conforme a tabela de Haki do Livro 1.4.1 (p. 9).
+    valores_haki_armamento = {
+        "Nenhum": 0, "V1": 15, "V2": 30,
+        "V3": 45, "V4": 60, "V5": 75
+    }
+    haki_atual = st.session_state.get("haki_armamento", "Nenhum")
+    bonus_haki = valores_haki_armamento.get(haki_atual, 0)
+    durabilidade = dados["durabilidade"] + bonus_haki
 
     if amaldicoada:
-        bonus = int(bonus * BONUS_AMALDICOADA)
-        ma = int(ma * BONUS_AMALDICOADA)
+        # Regra do livro: apenas Grau 2 ou superior pode ser amaldiçoado.
+        bonus += 50
+        durabilidade += 50
+        nivel_grau = 5 if grau == "Especial" else int(grau)
+        ma += 25 * nivel_grau
 
-    return bonus, ma
+    if tipo == "Leve":
+        durabilidade = int(durabilidade * 0.75)
+    elif tipo == "Pesada (Grande)":
+        durabilidade = int(durabilidade * 1.25)
+    elif tipo == "Suporte":
+        durabilidade *= 3
+
+    if projetil:
+        durabilidade = int(durabilidade / 2)
+
+    if st.session_state.get("proficiencias") == "Armas":
+        # A proficiência acrescenta 20 pontos de durabilidade por grau de arma.
+        nivel_grau = 1 if grau == "Especial" else (6 - int(grau))
+        durabilidade += 20 * nivel_grau
+
+    return bonus, ma, max(1, durabilidade), dados["dano_durabilidade"]
+
 
 def add_arsenal():
     nome = st.session_state.get("novo_arsenal_nome", "").strip()
-    tipo = st.session_state.get("novo_arsenal_tipo", "").strip()
+    tipo = st.session_state.get("novo_arsenal_tipo", "Média")
     grau = st.session_state.get("novo_arsenal_grau", 4)
     amaldicoada = st.session_state.get("novo_arsenal_amaldicoada", False)
     despertada = st.session_state.get("novo_arsenal_despertada", False)
     habilidade = st.session_state.get("novo_arsenal_habilidade", "")
     descricao = st.session_state.get("novo_arsenal_desc", "")
-
+    projetil = st.session_state.get("novo_arsenal_projetil", False)
+    municao = st.session_state.get("novo_arsenal_municao", 0)
     if not nome:
         return
+    if amaldicoada and (grau == 5 or grau == 4 or grau == 3):
+        st.session_state["erro_novo_arsenal"] = "Armas amaldiçoadas precisam ser de Grau 2 ou superior."
+        return
 
-    bonus, ma = calcular_arsenal(grau, amaldicoada)
-
+    bonus, ma, dur_max, dano_dur = calcular_arsenal(grau, amaldicoada, tipo, projetil)
     st.session_state["arsenal"].append({
-        "nome": nome,
-        "tipo": tipo,
-        "grau": grau,
-        "bonus": bonus,
-        "ma_requerido": ma,
-        "amaldicoada": amaldicoada,
+        "nome": nome, "tipo": tipo, "grau": grau, "bonus": bonus,
+        "ma_requerido": ma, "amaldicoada": amaldicoada,
         "despertada": despertada if grau == 1 else False,
         "habilidade_despertada": habilidade if despertada else "",
-        "descricao": descricao
+        "descricao": descricao, "durabilidade_maxima": dur_max,
+        "durabilidade_atual": dur_max, "dano_durabilidade": dano_dur,
+        "projetil": projetil, "municao": municao,
     })
     limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
-
-    st.session_state["novo_arsenal_nome"] = ""
-    st.session_state["novo_arsenal_tipo"] = ""
-    st.session_state["novo_arsenal_desc"] = ""
-    st.session_state["novo_arsenal_amaldicoada"] = False
-    st.session_state["novo_arsenal_despertada"] = False
-    st.session_state["novo_arsenal_habilidade"] = ""
-
+    for chave, valor in {
+        "novo_arsenal_nome": "", "novo_arsenal_desc": "",
+        "novo_arsenal_amaldicoada": False, "novo_arsenal_despertada": False,
+        "novo_arsenal_habilidade": "", "novo_arsenal_projetil": False,
+        "novo_arsenal_municao": 0,
+    }.items():
+        st.session_state[chave] = valor
     st.rerun()
+
 
 st.markdown("---")
 st.header("Arsenal")
 
 with st.container(border=True):
+    st.subheader("Familiaridade de Arma")
+    st.selectbox("Tipo de arma familiar", TIPOS_FAMILIARIDADE, key="familiaridade_arma")
+    if st.session_state["familiaridade_arma"] != "Nenhuma":
+        bonus_familiaridade = int(st.session_state.get("nivel_personagem", 1)) * 5
+        st.info(f"Com armas deste tipo: metade dos Slots para evoluir o grau e +{bonus_familiaridade} de Acerto e Dano no nível atual.")
+    else:
+        st.caption("Escolha um tipo com o qual o personagem tenha familiaridade por história.")
+
+with st.container(border=True):
     st.subheader("Equipamentos de Combate")
-
     with st.expander("➕ Novo Arsenal", expanded=True):
-
-        st.text_input(
-            "Nome do Arsenal",
-            key="novo_arsenal_nome"
-        )
-
-        st.text_input(
-            "Tipo (Espada, Arma de Fogo, etc)",
-            key="novo_arsenal_tipo"
-        )
-
-        st.selectbox(
-            "Grau do Arsenal",
-            [4, 3, 2, 1, "Especial"],
-            format_func=lambda g: f"Grau {g}",
-            key="novo_arsenal_grau"
-        )
-
-        st.checkbox(
-            "Arsenal Amaldiçoado (+50% bônus, +50% M.A.)",
-            key="novo_arsenal_amaldicoada"
-        )
-
+        st.text_input("Nome do Arsenal", key="novo_arsenal_nome")
+        st.selectbox("Tipo de Arsenal", TIPOS_ARSENAL, key="novo_arsenal_tipo")
+        st.selectbox("Grau do Arsenal", [5, 4, 3, 2, 1, "Especial"], format_func=lambda g: f"Grau {g}", key="novo_arsenal_grau")
+        st.checkbox("Arma amaldiçoada", key="novo_arsenal_amaldicoada", help="Somente Grau 2 ou superior: +50 de bônus, +50 de durabilidade e +25 de M.A. por grau.")
+        st.checkbox("Arma de longa distância / dano de projétil (durabilidade pela metade)", key="novo_arsenal_projetil")
+        st.caption(f"Haki do Armamento ({st.session_state.get('haki_armamento', 'Nenhum')}) acrescenta +{ {'Nenhum': 0, 'V1': 15, 'V2': 30, 'V3': 45, 'V4': 60, 'V5': 75}.get(st.session_state.get('haki_armamento', 'Nenhum'), 0) } à durabilidade.")
+        if st.session_state.get("novo_arsenal_tipo") == "Fogo":
+            st.number_input("Munição atual", min_value=0, step=1, key="novo_arsenal_municao")
+            st.caption("Armas de fogo dependem de munição e exigem Ação Tática para recarregar.")
         if st.session_state.get("novo_arsenal_grau") == 1:
-            st.checkbox(
-                "Grau 1 Despertado",
-                key="novo_arsenal_despertada"
-            )
-
+            st.checkbox("Grau 1 Despertado", key="novo_arsenal_despertada")
             if st.session_state.get("novo_arsenal_despertada"):
-                st.text_area(
-                    "Habilidade Despertada do Arsenal",
-                    height=100,
-                    key="novo_arsenal_habilidade"
-                )
-
-        bonus, ma = calcular_arsenal(
+                st.text_area("Habilidade Despertada do Arsenal", height=100, key="novo_arsenal_habilidade")
+        bonus, ma, dur_max, dano_dur = calcular_arsenal(
             st.session_state.get("novo_arsenal_grau", 4),
-            st.session_state.get("novo_arsenal_amaldicoada", False)
+            st.session_state.get("novo_arsenal_amaldicoada", False),
+            st.session_state.get("novo_arsenal_tipo", "Média"),
+            st.session_state.get("novo_arsenal_projetil", False),
         )
-
-        st.markdown(
-            f"""
-            **Bônus Total:** +{bonus}  
-            **M.A. Requerido:** {ma}
-            """
-        )
-
-        st.text_area(
-            "Descrição Geral",
-            height=120,
-            key="novo_arsenal_desc"
-        )
-
-        st.button(
-            "Adicionar Arsenal",
-            on_click=add_arsenal
-        )
+        st.markdown(f"**Bônus:** +{bonus}  |  **M.A. requerido:** {ma}  |  **Durabilidade:** {dur_max}  |  **Dano à durabilidade:** {dano_dur}")
+        if st.session_state.get("erro_novo_arsenal"):
+            st.error(st.session_state.pop("erro_novo_arsenal"))
+        st.text_area("Descrição Geral", height=120, key="novo_arsenal_desc")
+        st.button("Adicionar Arsenal", on_click=add_arsenal)
 
 if st.session_state["arsenal"]:
     st.subheader("Arsenais Equipados")
-
     for i, a in enumerate(st.session_state["arsenal"]):
+        # Migração transparente de arsenais criados em versões anteriores.
+        a.setdefault("tipo", "Média")
+        a.setdefault("projetil", False)
+        a.setdefault("municao", 0)
+        a.setdefault("durabilidade_maxima", GRAUS_ARSENAL.get(a.get("grau", 4), GRAUS_ARSENAL[4])["durabilidade"])
+        a.setdefault("durabilidade_atual", a["durabilidade_maxima"])
+        a.setdefault("dano_durabilidade", GRAUS_ARSENAL.get(a.get("grau", 4), GRAUS_ARSENAL[4])["dano_durabilidade"])
 
-        key_nome = f"edit_arsenal_nome_{i}"
-        key_tipo = f"edit_arsenal_tipo_{i}"
-        key_grau = f"edit_arsenal_grau_{i}"
-        key_despertada = f"edit_arsenal_despertada_{i}"
-        key_hab_despertada = f"edit_arsenal_hab_{i}"
-        key_amald = f"edit_arsenal_amald_{i}"
-        key_desc = f"edit_arsenal_desc_{i}"
-    
-        if key_nome not in st.session_state:
-            st.session_state[key_nome] = a["nome"]
-    
-        if key_tipo not in st.session_state:
-            st.session_state[key_tipo] = a["tipo"]
-    
-        if key_grau not in st.session_state:
-            st.session_state[key_grau] = a["grau"]
-    
-        if key_amald not in st.session_state:
-            st.session_state[key_amald] = a["amaldicoada"]
+        prefixo = f"edit_arsenal_{i}_"
+        campos = {
+            "nome": a.get("nome", ""), "tipo": a.get("tipo", "Média"),
+            "grau": a.get("grau", 4), "amaldicoada": a.get("amaldicoada", False),
+            "despertada": a.get("despertada", False),
+            "habilidade": a.get("habilidade_despertada", ""),
+            "descricao": a.get("descricao", ""), "projetil": a.get("projetil", False),
+            "dur_atual": a.get("durabilidade_atual", a.get("durabilidade_maxima", 20)),
+            "municao": a.get("municao", 0),
+        }
+        for campo, valor in campos.items():
+            st.session_state.setdefault(prefixo + campo, valor)
 
-        if key_despertada not in st.session_state:
-            st.session_state[key_despertada] = a.get("despertada", False)
-
-        if key_hab_despertada not in st.session_state:
-            st.session_state[key_hab_despertada] = a.get("habilidade_despertada", "")
-    
-        if key_desc not in st.session_state:
-            st.session_state[key_desc] = a["descricao"]
-    
-        titulo = f"{st.session_state[key_nome]} | Grau {st.session_state[key_grau]}"
-
-        with st.expander(titulo):
-    
-            st.text_input("Nome", key=key_nome)
-            st.text_input("Tipo", key=key_tipo)
-    
-            st.selectbox(
-                "Grau",
-                [4, 3, 2, 1, "Especial"],
-                key=key_grau
-            )
-
-            if st.session_state[key_grau] == 1:
-                st.checkbox("Despertado", key=key_despertada)
-
-            if st.session_state[key_despertada]:
-                st.text_area(
-                    "Habilidade Despertada",
-                    key=key_hab_despertada,
-                    height=100
-                )
-    
-            st.checkbox("Amaldiçoado", key=key_amald)
-    
-            bonus, ma = calcular_arsenal(
-                st.session_state[key_grau],
-                st.session_state[key_amald]
-            )
-    
-            st.markdown(f"**Bônus:** +{bonus} | **M.A.:** {ma}")
-    
-            st.text_area("Descrição", key=key_desc, height=120)
-    
-            col1, col2 = st.columns(2)
-    
-            with col1:
+        with st.expander(f"{a.get('nome', 'Arsenal')} | Grau {a.get('grau', 4)}"):
+            st.text_input("Nome", key=prefixo + "nome")
+            st.selectbox("Tipo", TIPOS_ARSENAL, key=prefixo + "tipo")
+            st.selectbox("Grau", [5, 4, 3, 2, 1, "Especial"], key=prefixo + "grau")
+            st.checkbox("Amaldiçoada", key=prefixo + "amaldicoada")
+            st.checkbox("Longa distância / projétil", key=prefixo + "projetil")
+            st.caption(f"Haki do Armamento ({st.session_state.get('haki_armamento', 'Nenhum')}) acrescenta +{ {'Nenhum': 0, 'V1': 15, 'V2': 30, 'V3': 45, 'V4': 60, 'V5': 75}.get(st.session_state.get('haki_armamento', 'Nenhum'), 0) } à durabilidade.")
+            if st.session_state[prefixo + "tipo"] == "Fogo":
+                st.number_input("Munição atual", min_value=0, step=1, key=prefixo + "municao")
+            if st.session_state[prefixo + "grau"] == 1:
+                st.checkbox("Despertada", key=prefixo + "despertada")
+                if st.session_state[prefixo + "despertada"]:
+                    st.text_area("Habilidade Despertada", key=prefixo + "habilidade", height=100)
+            bonus, ma, dur_max, dano_dur = calcular_arsenal(
+                st.session_state[prefixo + "grau"], st.session_state[prefixo + "amaldicoada"],
+                st.session_state[prefixo + "tipo"], st.session_state[prefixo + "projetil"])
+            st.markdown(f"**Bônus:** +{bonus} | **M.A.:** {ma} | **Durabilidade máxima calculada:** {dur_max} | **Dano por uso:** {dano_dur}")
+            st.number_input("Durabilidade atual", min_value=0, max_value=max(1, dur_max), step=1, key=prefixo + "dur_atual")
+            if st.session_state[prefixo + "tipo"] == "Fogo":
+                st.caption("Lembre-se: recarregar armas de fogo consome uma Ação Tática.")
+            st.text_area("Descrição", key=prefixo + "descricao", height=100)
+            c1, c2 = st.columns(2)
+            with c1:
                 if st.button("💾 Salvar", key=f"save_arsenal_{i}"):
-                    st.session_state["arsenal"][i] = {
-                        "nome": st.session_state[key_nome],
-                        "tipo": st.session_state[key_tipo],
-                        "grau": st.session_state[key_grau],
-                        "bonus": bonus,
-                        "ma_requerido": ma,
-                        "amaldicoada": st.session_state[key_amald],
-                        "despertada": st.session_state[key_despertada] if st.session_state[key_grau] == 1 else False,
-                        "habilidade_despertada": st.session_state[key_hab_despertada] if st.session_state[key_despertada] else "",
-                        "descricao": st.session_state[key_desc]
-                    }
-                    limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
-                    st.rerun()
-    
-            with col2:
+                    if st.session_state[prefixo + "amaldicoada"] and st.session_state[prefixo + "grau"] in (5, 4, 3):
+                        st.error("Armas amaldiçoadas precisam ser de Grau 2 ou superior.")
+                    else:
+                        st.session_state["arsenal"][i] = {
+                            "nome": st.session_state[prefixo + "nome"],
+                            "tipo": st.session_state[prefixo + "tipo"],
+                            "grau": st.session_state[prefixo + "grau"],
+                            "bonus": bonus, "ma_requerido": ma,
+                            "amaldicoada": st.session_state[prefixo + "amaldicoada"],
+                            "despertada": st.session_state[prefixo + "despertada"] if st.session_state[prefixo + "grau"] == 1 else False,
+                            "habilidade_despertada": st.session_state[prefixo + "habilidade"] if st.session_state[prefixo + "despertada"] else "",
+                            "descricao": st.session_state[prefixo + "descricao"],
+                            "projetil": st.session_state[prefixo + "projetil"],
+                            "durabilidade_maxima": dur_max,
+                            "durabilidade_atual": min(st.session_state[prefixo + "dur_atual"], dur_max),
+                            "dano_durabilidade": dano_dur,
+                            "municao": st.session_state[prefixo + "municao"],
+                        }
+                        limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
+                        st.rerun()
+            with c2:
                 if st.button("🗑 Remover", key=f"del_arsenal_{i}"):
                     st.session_state["arsenal"].pop(i)
                     limpar_estado_editores("edit_arsenal_", "save_arsenal_", "del_arsenal_")
@@ -2344,7 +2335,8 @@ ficha_data = {
 
     "nivel_personagem": st.session_state.get("nivel_personagem", 1),
     "habilidades_armas": st.session_state.get("habilidades_armas", []),
-    "arsenal": st.session_state["arsenal"]
+    "arsenal": st.session_state["arsenal"],
+    "familiaridade_arma": st.session_state.get("familiaridade_arma", "Nenhuma")
 }
 
 if st.session_state.get("imagem_personagem"):
